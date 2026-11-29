@@ -30,8 +30,15 @@ const TICK = '<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><polyline
 /* ---------- Danh sách ---------- */
 const jobs = c.jobs.map(function (j) {
   const ok = j.verified !== false;
-  return { initial: ok ? firstLetter(j.company) : '?', company: j.company, place: j.place, mode: j.mode,
-    title: j.title, salary: j.salary, match: j.match || '', reason: j.reason, verified: ok };
+  // "12 – 16 triệu ₫" → số to trên thẻ + thước lương (0–40 triệu)
+  const m = /^\s*(\d+(?:[.,]\d+)?)\s*[–-]\s*(\d+(?:[.,]\d+)?)\s*(.*)$/.exec(String(j.salary));
+  if (!m) fail('Mức lương "' + j.salary + '" của thẻ demo phải có dạng: 12 – 16 triệu ₫');
+  const lo = parseFloat(m[1].replace(',', '.')), hi = parseFloat(m[2].replace(',', '.'));
+  if (!(lo <= hi && hi <= 40)) fail('Mức lương "' + j.salary + '" phải tăng dần và tối đa 40 triệu.');
+  const score = j.diem == null ? (ok ? 4 : 1) : Math.max(0, Math.min(4, Number(j.diem)));
+  if (ok && score !== 4) fail('Thẻ "' + j.title + '" đã xác minh thì phải đạt 4/4 điểm.');
+  return { company: j.company, place: j.place, mode: j.mode, title: j.title, pay: m[1] + '–' + m[2], unit: m[3].trim(), lo: lo, hi: hi,
+    match: parseInt(j.match, 10) || 0, reasons: String(j.reason).split(',').map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 2), verified: ok, score: score };
 });
 if (jobs.length < 3) fail('Cần ít nhất 3 thẻ trong mục "Thẻ việc demo".');
 if (!jobs[0].verified) fail('Thẻ demo đầu tiên phải là tin đã xác minh.');
@@ -118,6 +125,7 @@ put('JOBS_JSON', json(jobs));
   });
 })(c, '');
 Object.keys(jobs[0]).forEach(function (k) { put('job1.' + k, esc(jobs[0][k])); });
+put('JOB1_REASONS', jobs[0].reasons.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join(''));
 
 // Sót token → dừng, để Netlify không đưa trang hỏng lên
 const leftover = html.match(/{{[A-Za-z0-9_.]+}}/g);

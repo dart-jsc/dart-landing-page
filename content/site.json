@@ -15,7 +15,7 @@
     "cta_chinh": "Đăng ký trải nghiệm sớm",
     "cta_phu": "Xem cách hoạt động",
     "note": "Đăng ký miễn phí · Mất chưa tới 1 phút",
-    "demo_note": "Bản demo, dữ liệu minh hoạ. Quẹt thử đi bạn."
+    "demo_note": "Bản demo, dữ liệu minh hoạ"
   },
   "jobs": [
     {
@@ -25,8 +25,9 @@
       "title": "Marketing Executive",
       "salary": "12 – 16 triệu ₫",
       "match": "86%",
-      "reason": "khớp kỹ năng Content & Ads, đúng mức lương bạn mong muốn",
-      "verified": true
+      "reason": "Khớp kỹ năng Content & Ads, Đúng mức lương bạn muốn",
+      "verified": true,
+      "diem": 4
     },
     {
       "company": "Sen Agency",
@@ -35,8 +36,9 @@
       "title": "Sales Executive",
       "salary": "10 – 14 triệu ₫",
       "match": "82%",
-      "reason": "nhận người mới ra trường, cách nhà bạn 4 km",
-      "verified": true
+      "reason": "Nhận người mới ra trường, Cách nhà bạn 4 km",
+      "verified": true,
+      "diem": 4
     },
     {
       "company": "Không rõ công ty",
@@ -45,8 +47,9 @@
       "title": "Tuyển gấp CTV nhập liệu",
       "salary": "25 – 40 triệu ₫",
       "match": "",
-      "reason": "lương cao bất thường, yêu cầu phí giữ chỗ 500.000 ₫",
-      "verified": false
+      "reason": "Lương cao bất thường, Đòi phí giữ chỗ 500.000 ₫",
+      "verified": false,
+      "diem": 1
     },
     {
       "company": "Mây Creative",
@@ -55,8 +58,9 @@
       "title": "UI/UX Designer",
       "salary": "10 – 13 triệu ₫",
       "match": "78%",
-      "reason": "khớp Figma và prototyping, có mentor 1-1",
-      "verified": true
+      "reason": "Khớp Figma và prototyping, Có mentor 1-1",
+      "verified": true,
+      "diem": 4
     }
   ],
   "strip": [

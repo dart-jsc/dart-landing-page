@@ -88,10 +88,11 @@ collections:
               - { label: "Khu vực", name: place, widget: string }
               - { label: "Hình thức", name: mode, widget: string }
               - { label: "Chức danh", name: title, widget: string }
-              - { label: "Mức lương", name: salary, widget: string }
+              - { label: "Mức lương (dạng: 12 – 16 triệu ₫)", name: salary, widget: string }
               - { label: "Độ hợp (vd 86%, để trống nếu tin rủi ro)", name: match, widget: string, required: false }
-              - { label: "Vì sao hợp / điểm cần chú ý", name: reason, widget: string }
+              - { label: "Vì sao hợp / điểm cần chú ý (2 ý, cách nhau bằng dấu phẩy)", name: reason, widget: string }
               - { label: "Tin đã xác minh", name: verified, widget: boolean, default: true }
+              - { label: "Số điểm kiểm tra đạt (0–4)", name: diem, widget: number, value_type: int, min: 0, max: 4, default: 4 }
 
           - label: "Dải 3 cam kết"
             name: strip
