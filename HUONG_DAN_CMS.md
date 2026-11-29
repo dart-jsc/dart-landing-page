@@ -61,14 +61,15 @@ Khi ai đó bấm Publish trên /admin: CMS ghi thay đổi vào `content/site.j
 
 1. Vào **godart.vn/admin**, đăng nhập bằng email được mời.
 2. Bấm **"Trang chủ (godart.vn)" → "Toàn bộ nội dung trang"**.
-3. Nội dung chia theo từng mục đúng thứ tự trên trang: Hero → Thẻ việc demo → Biết đủ để
-   quyết định → Ba bước → An toàn → Trích khảo sát → Waitlist → FAQ → Footer.
+3. Nội dung chia theo từng mục: Hero → Thẻ demo → 3 cam kết → Nỗi khổ → Ba bước → An toàn → Theo dõi đơn →
+   So sánh → Nhà tuyển dụng → Trích dẫn (mặc định tắt) → FAQ → Waitlist → Footer.
 4. Sửa xong bấm **Publish** (nút trên cùng). Chờ ~1 phút là web cập nhật — không cần làm gì thêm.
 5. Quy ước:
    - Không cần lo vỡ giao diện — bạn chỉ sửa được chữ, không đụng được vào thiết kế.
    - Thẻ việc demo: giữ 3–6 thẻ; thẻ số 1 là thẻ hiện trên cùng của deck.
-   - Mục "Trích khảo sát": khi có trích dẫn thật đã xin phép, thay nội dung và xoá chữ
-     PLACEHOLDER trong nhãn góc phải.
+   - Mục "Trích dẫn người dùng": mặc định TẮT. Chỉ bật "Hiển thị" khi có trích dẫn thật đã xin phép.
+   - Link mạng xã hội ở Footer: để trống thì tự ẩn, điền link https:// thì tự hiện.
+   - Thẻ demo: giữ một thẻ "chưa xác minh" để người xem thấy GoDart giữ đơn lại.
    - Viết đúng brand voice: xưng "mình", gọi "bạn", câu ngắn, không hứa "đảm bảo có việc".
 
 ## Dành cho dev (Tân)

@@ -52,129 +52,141 @@ collections:
             collapsed: true
             fields:
               - { label: "Tiêu đề tab trình duyệt", name: title, widget: string }
-              - { label: "Mô tả trang (hiện trên Google)", name: description, widget: text }
+              - { label: "Mô tả trang (nên dưới 160 ký tự)", name: description, widget: text }
 
           - label: "Nút trên thanh menu"
             name: header
             widget: object
             collapsed: true
             fields:
-              - { label: "Chữ nút góc phải", name: cta, widget: string }
+              - { label: "Chữ nút góc phải", name: cta, widget: string, hint: "Tối đa khoảng 12 ký tự, dài hơn sẽ chật trên điện thoại" }
 
           - label: "Màn hình đầu (Hero)"
             name: hero
             widget: object
             collapsed: true
             fields:
-              - { label: "Dòng trạng thái nhỏ (cạnh chấm cam)", name: badge, widget: string }
-              - { label: "Tiêu đề — dòng 1", name: line1, widget: string }
-              - { label: "Tiêu đề — chữ MÀU CAM ở dòng 2", name: line2_cam, widget: string }
-              - { label: "Tiêu đề — chữ MÀU XANH ở dòng 2", name: line2_xanh, widget: string }
-              - { label: "Đoạn mô tả dưới tiêu đề", name: sub, widget: text }
-              - { label: "Nút cam chính", name: cta_chinh, widget: string, hint: "Cũng là chữ trên nút nổi khi cuộn trang" }
-              - { label: "Link phụ (gạch chân cam)", name: cta_phu, widget: string }
-              - { label: "Dòng cam kết nhỏ dưới nút", name: note, widget: string }
+              - { label: "Dòng trạng thái nhỏ", name: badge, widget: string }
+              - { label: "Tiêu đề dòng 1 (tối đa 16 ký tự)", name: line1, widget: string }
+              - { label: "Tiêu đề: chữ MÀU CAM dòng 2", name: line2_cam, widget: string }
+              - { label: "Tiêu đề: chữ MÀU XANH dòng 2", name: line2_xanh, widget: string }
+              - { label: "Đoạn mô tả", name: sub, widget: text }
+              - { label: "Nút cam chính", name: cta_chinh, widget: string }
+              - { label: "Link phụ", name: cta_phu, widget: string }
+              - { label: "Dòng nhỏ dưới nút", name: note, widget: string }
+              - { label: "Ghi chú trên bộ thẻ demo", name: demo_note, widget: string }
 
-          - label: "Thẻ việc demo (deck quẹt)"
+          - label: "Thẻ việc demo"
             name: jobs
             widget: list
             collapsed: true
             min: 3
             max: 6
-            hint: "Cần ít nhất 3 thẻ. Thẻ 1 hiện trên cùng; thẻ 2–3 làm nền mờ phía sau."
+            hint: "Thẻ 1 phải là tin đã xác minh. Nên giữ 1 thẻ chưa xác minh để khoe cơ chế giữ đơn."
             fields:
-              - { label: "Tên công ty", name: company, widget: string }
+              - { label: "Tên công ty (hư cấu)", name: company, widget: string }
               - { label: "Khu vực", name: place, widget: string }
-              - { label: "Hình thức (Hybrid/Onsite/Remote)", name: mode, widget: string }
+              - { label: "Hình thức", name: mode, widget: string }
               - { label: "Chức danh", name: title, widget: string }
-              - { label: "Mức lương (vd: 12 – 16 triệu ₫)", name: salary, widget: string }
-              - { label: "Độ hợp (vd: 86%)", name: match, widget: string }
-              - { label: "Vì sao hợp", name: reason, widget: string }
+              - { label: "Mức lương", name: salary, widget: string }
+              - { label: "Độ hợp (vd 86%, để trống nếu tin rủi ro)", name: match, widget: string, required: false }
+              - { label: "Vì sao hợp / điểm cần chú ý", name: reason, widget: string }
+              - { label: "Tin đã xác minh", name: verified, widget: boolean, default: true }
 
-          - label: "Mục: Biết đủ để quyết định"
-            name: proof
+          - label: "Dải 3 cam kết"
+            name: strip
+            widget: list
+            collapsed: true
+            min: 3
+            max: 3
+            fields:
+              - { label: "Tiêu đề", name: title, widget: string }
+              - { label: "Mô tả", name: body, widget: string }
+
+          - label: "Mục: Nỗi khổ tìm việc"
+            name: pains
             widget: object
             collapsed: true
             fields:
-              - { label: "Tiêu đề mục", name: h2, widget: string }
-              - { label: "Mô tả mục", name: sub, widget: text }
-              - label: "Điểm 1 (LƯƠNG)"
-                name: p1
-                widget: object
-                fields:
-                  - { label: "Nhãn", name: label, widget: string }
-                  - { label: "Tiêu đề", name: title, widget: string }
-                  - { label: "Mô tả", name: desc, widget: string }
-              - label: "Điểm 2 (PHÙ HỢP)"
-                name: p2
-                widget: object
-                fields:
-                  - { label: "Nhãn", name: label, widget: string }
-                  - { label: "Tiêu đề", name: title, widget: string }
-                  - { label: "Mô tả", name: desc, widget: string }
-              - label: "Điểm 3 (CẢNH BÁO)"
-                name: p3
-                widget: object
-                fields:
-                  - { label: "Nhãn", name: label, widget: string }
-                  - { label: "Tiêu đề", name: title, widget: string }
-                  - { label: "Mô tả", name: desc, widget: string }
-              - { label: "Thẻ minh hoạ — dòng 'Vì sao hợp'", name: card_reason, widget: string }
-              - { label: "Thẻ minh hoạ — dòng cảnh báo vàng", name: card_warn, widget: string }
+              - { label: "Tiêu đề", name: h2, widget: string }
+              - { label: "Các nỗi khổ", name: items, widget: list, field: { label: "Nội dung", name: item, widget: string }, min: 3, max: 8 }
+              - { label: "Câu kết", name: ket, widget: string }
 
           - label: "Mục: Ba bước"
             name: how
             widget: object
             collapsed: true
             fields:
-              - { label: "Tiêu đề mục", name: h2, widget: string }
-              - { label: "Mô tả mục", name: sub, widget: string }
-              - { label: "Câu cam kết (khung trắng) — phần đầu", name: chip_truoc, widget: string, hint: "vd: Quẹt phải" }
-              - { label: "Câu cam kết — chữ MÀU CAM ở giữa", name: chip_cam, widget: string, required: false, hint: "vd: không (để trống nếu không cần tô cam)" }
-              - { label: "Câu cam kết — phần sau", name: chip_sau, widget: string, hint: "vd: tự động gửi CV — bạn luôn kiểm soát việc chia sẻ hồ sơ." }
-              - label: "Các bước (đúng 3 bước)"
+              - { label: "Tiêu đề", name: h2, widget: string }
+              - label: "Các bước (đúng 3)"
                 name: steps
                 widget: list
                 min: 3
                 max: 3
                 fields:
                   - { label: "Tên bước", name: title, widget: string }
-                  - { label: "Mô tả bước", name: body, widget: string }
+                  - { label: "Mô tả", name: body, widget: text }
 
-          - label: "Mục: An toàn (nền xanh đậm)"
+          - label: "Mục: An toàn"
             name: safety
             widget: object
             collapsed: true
             fields:
-              - { label: "Tiêu đề — dòng 1", name: line1, widget: string }
-              - { label: "Tiêu đề — dòng 2", name: line2, widget: string }
-              - { label: "Tiêu đề — dòng 3 (MÀU CAM)", name: line3_cam, widget: string }
-              - { label: "Danh sách nguyên tắc an toàn", name: items, widget: list, field: { label: "Nội dung", name: item, widget: string }, min: 3, max: 6 }
-              - { label: "Thẻ minh hoạ — tên tin đáng ngờ", name: card_title, widget: string }
-              - { label: "Thẻ minh hoạ — trạng thái", name: card_status, widget: string }
-              - { label: "Thẻ minh hoạ — tiêu đề cảnh báo", name: card_warn_title, widget: string }
-              - { label: "Thẻ minh hoạ — nội dung cảnh báo", name: card_warn_body, widget: text }
+              - { label: "Tiêu đề", name: h2, widget: string }
+              - { label: "Mô tả", name: sub, widget: text }
+              - { label: "Nguyên tắc", name: items, widget: list, field: { label: "Nội dung", name: item, widget: string }, min: 3, max: 6 }
+              - { label: "Ghi chú giới hạn", name: note, widget: text }
+              - { label: "Thẻ: tên tin", name: card_title, widget: string }
+              - { label: "Thẻ: trạng thái", name: card_status, widget: string }
+              - { label: "Thẻ: tiêu đề cảnh báo", name: card_warn_title, widget: string }
+              - { label: "Thẻ: nội dung cảnh báo", name: card_warn_body, widget: text }
 
-          - label: "Mục: Trích khảo sát"
+          - label: "Mục: Theo dõi đơn"
+            name: tracker
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Tiêu đề", name: h2, widget: string }
+              - { label: "Mô tả", name: sub, widget: text }
+
+          - label: "Mục: So sánh"
+            name: compare
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Tiêu đề", name: h2, widget: string }
+              - { label: "Cột 1", name: cot1, widget: string }
+              - { label: "Cột 2 (không nêu tên đối thủ)", name: cot2, widget: string }
+              - { label: "Cột 3", name: cot3, widget: string }
+              - label: "Các dòng"
+                name: rows
+                widget: list
+                min: 3
+                max: 6
+                fields:
+                  - { label: "Tiêu chí", name: label, widget: string }
+                  - { label: "Cột 1", name: a, widget: string }
+                  - { label: "Cột 2", name: b, widget: string }
+                  - { label: "Cột 3 (GoDart)", name: c, widget: string }
+
+          - label: "Mục: Nhà tuyển dụng"
+            name: employer
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Tiêu đề", name: h2, widget: string }
+              - { label: "Mô tả", name: body, widget: text }
+              - { label: "Chữ nút", name: cta, widget: string }
+
+          - label: "Mục: Trích dẫn người dùng (mặc định TẮT)"
             name: quotes
             widget: object
             collapsed: true
             fields:
-              - { label: "Tiêu đề mục", name: h2, widget: string }
-              - { label: "Nhãn nhỏ góc phải (xoá chữ PLACEHOLDER khi có trích dẫn thật)", name: badge, widget: string }
-              - { label: "Ghi chú dưới tiêu đề", name: note, widget: text }
-              - { label: "Các trích dẫn", name: items, widget: list, field: { label: "Câu trích", name: item, widget: text }, min: 1, max: 6 }
-
-          - label: "Mục: Waitlist"
-            name: waitlist
-            widget: object
-            collapsed: true
-            fields:
-              - { label: "Tiêu đề — dòng 1", name: h2_line1, widget: string }
-              - { label: "Tiêu đề — dòng 2", name: h2_line2, widget: string }
-              - { label: "Mô tả", name: sub, widget: text }
-              - { label: "Bộ đếm — chữ sau con số", name: counter_sau, widget: string, hint: "vd: người đã giữ chỗ dùng thử sớm. Số lượng lấy TỰ ĐỘNG từ Google Sheet." }
-              - { label: "Bộ đếm — ngưỡng tối thiểu để hiện", name: counter_toi_thieu, widget: number, value_type: int, min: 1, hint: "Dưới ngưỡng này bộ đếm tự ẩn (số nhỏ quá gây phản tác dụng). Đặt 1 nếu muốn luôn hiện." }
+              - { label: "Hiển thị mục này", name: hien_thi, widget: boolean, default: false, required: false, hint: "CHỈ bật khi có trích dẫn THẬT, đã xin phép người nói" }
+              - { label: "Tiêu đề", name: h2, widget: string }
+              - { label: "Ghi chú", name: note, widget: string, required: false }
+              - { label: "Các trích dẫn", name: items, widget: list, field: { label: "Nội dung", name: item, widget: string }, min: 1, max: 6 }
 
           - label: "Câu hỏi thường gặp (FAQ)"
             name: faq
@@ -186,6 +198,17 @@ collections:
               - { label: "Câu hỏi", name: q, widget: string }
               - { label: "Câu trả lời", name: a, widget: text }
 
+          - label: "Mục: Waitlist"
+            name: waitlist
+            widget: object
+            collapsed: true
+            fields:
+              - { label: "Tiêu đề dòng 1", name: h2_line1, widget: string }
+              - { label: "Tiêu đề dòng 2", name: h2_line2, widget: string }
+              - { label: "Mô tả", name: sub, widget: text }
+              - { label: "Bộ đếm: chữ sau con số", name: counter_sau, widget: string }
+              - { label: "Bộ đếm: ngưỡng tối thiểu để hiện", name: counter_toi_thieu, widget: number, value_type: int, min: 1 }
+
           - label: "Chân trang (Footer)"
             name: footer
             widget: object
@@ -194,3 +217,6 @@ collections:
               - { label: "Tagline", name: tagline, widget: string }
               - { label: "Email liên hệ", name: email, widget: string }
               - { label: "Dòng bản quyền", name: copyright, widget: string }
+              - { label: "Link Tiktok (để trống thì ẩn)", name: tiktok, widget: string, required: false, hint: "Bắt đầu bằng https://" }
+              - { label: "Link Instagram (để trống thì ẩn)", name: instagram, widget: string, required: false, hint: "Bắt đầu bằng https://" }
+              - { label: "Link Facebook (để trống thì ẩn)", name: facebook, widget: string, required: false, hint: "Bắt đầu bằng https://" }

@@ -5,7 +5,7 @@
 - **Title/description** tối ưu từ khoá — sửa được qua CMS `/admin` → mục "SEO".
 - **JSON-LD** (dữ liệu có cấu trúc cho Google): Organization + WebSite + **FAQPage** (tự sinh từ các câu FAQ trong CMS — sửa FAQ là schema tự cập nhật).
 - **Thẻ share mạng xã hội**: Open Graph + Twitter card + ảnh `og-image.png` 1200×630 chuẩn brand (hiện khi share link lên Facebook/Zalo/Messenger/TikTok bio).
-- **robots.txt** (chặn index trang /admin) + **sitemap.xml** + canonical.
+- **robots.txt** (chặn index trang /admin) + **sitemap.xml** (build tự sinh, tự cập nhật ngày) + canonical.
 - Nền tảng tốt sẵn có: HTML ngữ nghĩa, 1 thẻ h1 duy nhất, `lang="vi"`, mobile-friendly, trang nhẹ ~70KB không ảnh nặng → Core Web Vitals gần như chắc chắn xanh.
 
 ## Việc cần làm 1 lần sau khi deploy (Long, ~20 phút)

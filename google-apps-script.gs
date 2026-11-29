@@ -2,32 +2,62 @@
  * GoDart Waitlist — Google Apps Script
  * Nhận đăng ký từ landing page và ghi vào Google Sheet.
  *
- * CÀI ĐẶT (làm 1 lần, ~10 phút — chi tiết xem HUONG_DAN_TRIEN_KHAI.md):
- * 1. Tạo Google Sheet mới (vd tên "GoDart Waitlist").
- * 2. Menu "Tiện ích mở rộng" (Extensions) → "Apps Script".
- * 3. Xoá code mẫu, dán TOÀN BỘ file này vào, bấm Lưu (Ctrl+S).
- * 4. Bấm "Triển khai" (Deploy) → "Bản triển khai mới" (New deployment)
- *    → biểu tượng bánh răng → chọn loại "Ứng dụng web" (Web app):
+ * CÀI ĐẶT (chi tiết xem HUONG_DAN_TRIEN_KHAI.md):
+ * 1. Google Sheet → "Tiện ích mở rộng" (Extensions) → "Apps Script".
+ * 2. Xoá code cũ, dán TOÀN BỘ file này vào, bấm Lưu (Ctrl+S).
+ * 3. Lần đầu: "Triển khai" (Deploy) → "Bản triển khai mới" → loại "Ứng dụng web":
  *      - Thực thi bằng (Execute as): Tôi (Me)
  *      - Ai có quyền truy cập (Who has access): Bất kỳ ai (Anyone)
- * 5. Bấm Triển khai → cấp quyền khi Google hỏi (Advanced → Go to … (unsafe)
- *    là bình thường vì script tự viết chưa qua kiểm duyệt của Google).
- * 6. Copy "URL ứng dụng web" (kết thúc bằng /exec)
- *    → dán vào hằng WAITLIST_ENDPOINT trong template.html.
+ *    Copy URL kết thúc bằng /exec → dán vào WAITLIST_ENDPOINT trong template.html.
+ * 4. Các lần sau: Deploy → Quản lý bản triển khai (Manage deployments) → ✏️
+ *    → Phiên bản: Mới (New version). URL giữ nguyên, không cần dán lại.
  *
- * LƯU Ý: mỗi lần sửa file này phải Deploy → Quản lý bản triển khai
- * (Manage deployments) → ✏️ → Phiên bản: Mới (New version) thì thay đổi
- * mới có hiệu lực. URL giữ nguyên, không cần dán lại.
- *
- * (Đã setup xong ngày 11/07/2026 — file này giữ lại để tham khảo/tái tạo khi cần.)
+ * Bản v3 (11/2026): kiểm tra dữ liệu, chống spam, chống chèn công thức, đếm không trùng.
+ * ⚠️ Phải làm bước 2 + 4 thì bản v3 mới có hiệu lực. Trang web chạy được với cả bản cũ.
  */
 
 var SHEET_NAME = 'Waitlist';
+var MAX_PER_MINUTE = 30; // chặn spam dồn dập; tăng lên nếu chạy chiến dịch lớn
+
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Dấu ' ở đầu ép Google Sheet hiểu là CHỮ: không chạy công thức (=...) và không mất số 0 đầu SĐT
+function text_(v, max) {
+  return "'" + String(v == null ? '' : v).slice(0, max);
+}
+
+// Trả về email/SĐT đã chuẩn hoá, hoặc '' nếu không hợp lệ
+function normalizeContact_(raw) {
+  var v = String(raw == null ? '' : raw).trim();
+  if (v.length <= 200 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return v.toLowerCase();
+  var d = v.replace(/[\s.()\-]/g, '').replace(/^(\+84|0084|84(?=\d{9}$))/, '0').replace(/^00/, '0');
+  return /^0[35789]\d{8}$/.test(d) ? d : '';
+}
+
+// Khoá để đếm không trùng; số điện thoại cũ trong Sheet có thể đã mất số 0 đầu
+function contactKey_(raw) {
+  var s = String(raw == null ? '' : raw).trim();
+  return normalizeContact_(s) || normalizeContact_('0' + s) || s.toLowerCase();
+}
 
 function doPost(e) {
+  var p = (e && e.parameter) || {};
+  if (p.website) return json_({ ok: true }); // ô bẫy bot: người thật không thấy ô này
+  var contact = normalizeContact_(p.contact);
+  if (!contact) return json_({ ok: false, error: 'invalid_contact' });
+  if (p.consent !== 'yes') return json_({ ok: false, error: 'consent_required' });
+
   var lock = LockService.getScriptLock();
-  lock.tryLock(10000); // tránh 2 người gửi cùng lúc ghi đè nhau
+  if (!lock.tryLock(10000)) return json_({ ok: false, error: 'busy' });
   try {
+    var cache = CacheService.getScriptCache();
+    var bucket = 'rate_' + Math.floor(Date.now() / 60000);
+    var used = Number(cache.get(bucket) || 0);
+    if (used >= MAX_PER_MINUTE) return json_({ ok: false, error: 'busy' });
+    cache.put(bucket, String(used + 1), 120);
+
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var sh = ss.getSheetByName(SHEET_NAME);
     if (!sh) {
@@ -35,20 +65,21 @@ function doPost(e) {
       sh.appendRow(['Thời gian', 'Loại', 'Email / SĐT', 'Đồng ý liên hệ', 'Nhận tin sản phẩm', 'Nguồn']);
       sh.setFrozenRows(1);
     }
-    var p = (e && e.parameter) || {};
+    // Đăng ký lại vẫn ghi dòng mới để giữ lịch sử đồng ý; bộ đếm chỉ tính người không trùng
     sh.appendRow([
       new Date(),
       p.type === 'recruiter' ? 'Nhà tuyển dụng' : 'Ứng viên',
-      String(p.contact || '').slice(0, 200),
-      p.consent === 'yes' ? 'Có' : 'Không',
+      text_(contact, 200),
+      'Có',
       p.marketing === 'yes' ? 'Có' : 'Không',
-      String(p.source || '').slice(0, 300)
+      text_(p.source, 300)
     ]);
-    return ContentService.createTextOutput(JSON.stringify({ ok: true }))
-      .setMimeType(ContentService.MimeType.JSON);
+    SpreadsheetApp.flush();
+    cache.remove('waitlist_count');
+    return json_({ ok: true });
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
-      .setMimeType(ContentService.MimeType.JSON);
+    console.error(err);
+    return json_({ ok: false, error: 'server_error' });
   } finally {
     lock.releaseLock();
   }
@@ -62,11 +93,18 @@ function doGet(e) {
     var n = cache.get('waitlist_count'); // cache 60s để không đọc Sheet mỗi lượt xem trang
     if (n === null) {
       var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
-      n = sh ? Math.max(0, sh.getLastRow() - 1) : 0; // trừ 1 dòng tiêu đề
+      var rows = sh ? sh.getLastRow() - 1 : 0; // trừ 1 dòng tiêu đề
+      var seen = {};
+      if (rows > 0) {
+        sh.getRange(2, 3, rows, 1).getValues().forEach(function (r) {
+          var k = contactKey_(r[0]);
+          if (k) seen[k] = true;
+        });
+      }
+      n = Object.keys(seen).length;
       cache.put('waitlist_count', String(n), 60);
     }
-    return ContentService.createTextOutput(JSON.stringify({ ok: true, count: Number(n) }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return json_({ ok: true, count: Number(n) });
   }
   return ContentService.createTextOutput('GoDart waitlist endpoint đang hoạt động.');
 }
