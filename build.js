@@ -38,19 +38,39 @@ if (!jobs[0].verified) fail('Thẻ demo đầu tiên phải là tin đã xác mi
 put('STRIP', c.strip.map(function (s) {
   return '<li>' + TICK + '<div><h3>' + esc(s.title) + '</h3><p>' + esc(s.body) + '</p></div></li>';
 }).join('\n'));
-put('PAINS', c.pains.items.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('\n'));
+// Dải ngành nghề
+put('TICKER', c.ticker.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join(''));
+// Tiêu đề hai màu: phần sau dấu phẩy đầu tiên đổi màu
+['how', 'safety', 'tracker', 'compare'].forEach(function (k) {
+  const i = c[k].h2.indexOf(', ');
+  put(k + '.h2', i < 0 ? esc(c[k].h2) : esc(c[k].h2.slice(0, i + 1)) + ' <span class="two">' + esc(c[k].h2.slice(i + 2)) + '</span>');
+});
+put('PAINS', c.pains.items.map(function (s) { return '<li><span>' + esc(s) + '</span></li>'; }).join('\n'));
 if (c.how.steps.length !== 3) fail('Mục "Ba bước" phải có đúng 3 bước.');
 c.how.steps.forEach(function (s, i) {
   put('step' + (i + 1) + '.title', esc(s.title));
   put('step' + (i + 1) + '.body', esc(s.body));
 });
 put('SAFETY_ITEMS', c.safety.items.map(function (s) { return '<li>' + TICK + '<span>' + esc(s) + '</span></li>'; }).join('\n'));
-put('COMPARE_ROWS', c.compare.rows.map(function (r) {
-  return '<tr role="row"><th role="rowheader" scope="row">' + esc(r.label) + '</th>' +
-    '<td role="cell" data-label="' + esc(c.compare.cot1) + '">' + esc(r.a) + '</td>' +
-    '<td role="cell" data-label="' + esc(c.compare.cot2) + '">' + esc(r.b) + '</td>' +
-    '<td role="cell" class="us" data-label="' + esc(c.compare.cot3) + '">' + esc(r.c) + '</td></tr>';
+// So sánh: 3 cột, mỗi cột liệt kê cùng các tiêu chí
+['a', 'b', 'c'].forEach(function (k) {
+  put('COMPARE_' + k.toUpperCase(), c.compare.rows.map(function (r) {
+    return '<div><dt>' + esc(r.label) + '</dt><dd>' + esc(r[k]) + '</dd></div>';
+  }).join('\n'));
+});
+// Cổng xác minh
+if (c.safety.checks.length !== 4) fail('Cổng xác minh cần đúng 4 điểm kiểm tra.');
+const cases = c.safety.cases.map(function (x) {
+  return { title: x.title, meta: x.meta, checks: [x.c1, x.c2, x.c3, x.c4].map(function (v) { return v === true; }) };
+});
+put('GATE_CASES', cases.map(function (x, i) {
+  return '<button class="ticket" type="button" aria-pressed="' + (i === 0) + '"><b>' + esc(x.title) + '</b><small>' + esc(x.meta) + '</small></button>';
 }).join('\n'));
+put('GATE_CHECKS', c.safety.checks.map(function (t) {
+  return '<li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"></path></svg><span>' + esc(t) + '</span><em>Đạt</em></li>';
+}).join('\n'));
+if (!cases[0].checks.every(Boolean)) fail('Tin đầu tiên ở Cổng xác minh phải đạt cả 4 điểm.');
+put('GATE_JSON', json({ cases: cases, ok: c.safety.ok, hold: c.safety.hold }));
 put('FAQ_ITEMS', c.faq.map(function (f, i) {
   return '<details' + (i === 0 ? ' open' : '') + '><summary><span>' + esc(f.q) + '</span></summary><p>' + esc(f.a) + '</p></details>';
 }).join('\n'));

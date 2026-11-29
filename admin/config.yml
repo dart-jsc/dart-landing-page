@@ -103,6 +103,8 @@ collections:
               - { label: "Tiêu đề", name: title, widget: string }
               - { label: "Mô tả", name: body, widget: string }
 
+          - { label: "Dải ngành nghề", name: ticker, widget: list, field: { label: "Ngành", name: item, widget: string }, min: 5, max: 12 }
+
           - label: "Mục: Nỗi khổ tìm việc"
             name: pains
             widget: object
@@ -136,10 +138,21 @@ collections:
               - { label: "Mô tả", name: sub, widget: text }
               - { label: "Nguyên tắc", name: items, widget: list, field: { label: "Nội dung", name: item, widget: string }, min: 3, max: 6 }
               - { label: "Ghi chú giới hạn", name: note, widget: text }
-              - { label: "Thẻ: tên tin", name: card_title, widget: string }
-              - { label: "Thẻ: trạng thái", name: card_status, widget: string }
-              - { label: "Thẻ: tiêu đề cảnh báo", name: card_warn_title, widget: string }
-              - { label: "Thẻ: nội dung cảnh báo", name: card_warn_body, widget: text }
+              - { label: "Kết quả khi đạt", name: ok, widget: string }
+              - { label: "Kết quả khi bị giữ", name: hold, widget: string }
+              - { label: "4 điểm kiểm tra", name: checks, widget: list, field: { label: "Nội dung", name: item, widget: string }, min: 4, max: 4 }
+              - label: "Các tin thử qua cổng (tin đầu phải đạt cả 4)"
+                name: cases
+                widget: list
+                min: 2
+                max: 4
+                fields:
+                  - { label: "Tên tin", name: title, widget: string }
+                  - { label: "Dòng phụ", name: meta, widget: string }
+                  - { label: "Đạt điểm 1", name: c1, widget: boolean, default: true, required: false }
+                  - { label: "Đạt điểm 2", name: c2, widget: boolean, default: true, required: false }
+                  - { label: "Đạt điểm 3", name: c3, widget: boolean, default: true, required: false }
+                  - { label: "Đạt điểm 4", name: c4, widget: boolean, default: true, required: false }
 
           - label: "Mục: Theo dõi đơn"
             name: tracker
@@ -158,6 +171,9 @@ collections:
               - { label: "Cột 1", name: cot1, widget: string }
               - { label: "Cột 2 (không nêu tên đối thủ)", name: cot2, widget: string }
               - { label: "Cột 3", name: cot3, widget: string }
+              - { label: "Mô tả đường bay 1", name: mo1, widget: string }
+              - { label: "Mô tả đường bay 2", name: mo2, widget: string }
+              - { label: "Mô tả đường bay 3", name: mo3, widget: string }
               - label: "Các dòng"
                 name: rows
                 widget: list
