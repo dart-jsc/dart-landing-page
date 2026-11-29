@@ -15,25 +15,25 @@
     "cta_chinh": "Đăng ký trải nghiệm sớm",
     "cta_phu": "Xem cách hoạt động",
     "note": "Đăng ký miễn phí · Mất chưa tới 1 phút",
-    "demo_note": "Bản demo, dữ liệu minh hoạ"
+    "demo_note": "Quẹt thử, dữ liệu minh hoạ"
   },
   "jobs": [
     {
-      "company": "Nova Retail",
-      "place": "TP.HCM",
-      "mode": "Hybrid",
-      "title": "Marketing Executive",
+      "company": "Bánh Ba Lá",
+      "place": "Quận 3",
+      "mode": "ở nhà thứ Sáu",
+      "title": "Nhân viên Marketing",
       "salary": "12 – 16 triệu ₫",
       "match": "86%",
-      "reason": "Khớp kỹ năng Content & Ads, Đúng mức lương bạn muốn",
+      "reason": "Bạn có 5/6 kỹ năng họ cần, Nghỉ thứ Bảy và Chủ nhật",
       "verified": true,
       "diem": 4
     },
     {
-      "company": "Sen Agency",
+      "company": "Nội thất Nhà Cau",
       "place": "Bình Thạnh",
-      "mode": "Onsite",
-      "title": "Sales Executive",
+      "mode": "văn phòng",
+      "title": "Nhân viên Kinh doanh",
       "salary": "10 – 14 triệu ₫",
       "match": "82%",
       "reason": "Nhận người mới ra trường, Cách nhà bạn 4 km",
@@ -41,24 +41,24 @@
       "diem": 4
     },
     {
-      "company": "Không rõ công ty",
+      "company": "Không ghi tên công ty",
       "place": "Online",
-      "mode": "Tại nhà",
-      "title": "Tuyển gấp CTV nhập liệu",
+      "mode": "chỉ nhắn qua Zalo",
+      "title": "CTV nhập liệu tại nhà",
       "salary": "25 – 40 triệu ₫",
       "match": "",
-      "reason": "Lương cao bất thường, Đòi phí giữ chỗ 500.000 ₫",
+      "reason": "Bắt đóng 500.000 ₫ giữ chỗ, Lương cao bất thường",
       "verified": false,
       "diem": 1
     },
     {
-      "company": "Mây Creative",
+      "company": "Studio Măng Non",
       "place": "Quận 1",
-      "mode": "Hybrid",
+      "mode": "2 buổi ở nhà",
       "title": "UI/UX Designer",
       "salary": "10 – 13 triệu ₫",
       "match": "78%",
-      "reason": "Khớp Figma và prototyping, Có mentor 1-1",
+      "reason": "Họ dùng Figma giống bạn, Có người kèm 2 tháng đầu",
       "verified": true,
       "diem": 4
     }
@@ -66,15 +66,15 @@
   "strip": [
     {
       "title": "Chỉ gửi vào tin đã xác minh",
-      "body": "Tin đòi đặt cọc hay thông tin mập mờ sẽ bị giữ lại."
+      "body": "Tin đòi đặt cọc hay không rõ công ty thì mình không gửi."
     },
     {
-      "title": "Lương rõ trước khi quẹt",
-      "body": "Mức lương nằm ngay trên thẻ, không phải đọc hết JD mới biết."
+      "title": "Lương ghi ngay trên thẻ",
+      "body": "Khỏi đọc hết JD mới thấy “lương thoả thuận”."
     },
     {
-      "title": "Bạn luôn kiểm soát đơn",
-      "body": "Đơn còn trong hàng chờ thì bạn rút lại được."
+      "title": "Đổi ý thì rút đơn",
+      "body": "Đơn còn trong hàng chờ là còn rút được."
     }
   ],
   "pains": {
@@ -93,39 +93,39 @@
     "h2": "Ba bước, rồi bạn chỉ việc quẹt.",
     "steps": [
       {
-        "title": "Tạo hồ sơ một lần",
-        "body": "Tải CV, chọn ngành, khu vực và mức lương mong muốn. Bạn bật quyền ứng tuyển tự động một lần và tắt được bất cứ lúc nào."
+        "title": "Làm hồ sơ một lần",
+        "body": "Tải CV lên, chọn ngành, khu vực và mức lương bạn muốn. Quyền ứng tuyển tự động do bạn bật, muốn tắt lúc nào cũng được."
       },
       {
-        "title": "Quẹt qua việc hợp với bạn",
-        "body": "Mỗi thẻ ghi rõ lương, địa điểm và vì sao hợp. Quẹt phải để ứng tuyển, quẹt trái để bỏ qua, chưa chắc thì lưu lại."
+        "title": "Thấy hợp thì quẹt phải",
+        "body": "Thẻ ghi sẵn lương, chỗ làm và lý do hợp với bạn. Không thích thì quẹt trái, còn phân vân thì bấm Lưu."
       },
       {
-        "title": "GoDart ứng tuyển giúp bạn",
-        "body": "Đơn vào hàng chờ rồi gửi đi bằng thông tin thật của bạn. Nhà tuyển dụng cần hỏi thêm, mình nhắc bạn trả lời."
+        "title": "GoDart nộp đơn giúp bạn",
+        "body": "Đơn vào hàng chờ rồi được gửi bằng đúng CV của bạn. Nhà tuyển dụng hỏi thêm gì, mình báo để bạn trả lời."
       }
     ]
   },
   "safety": {
     "h2": "Tin chưa xác minh, GoDart không gửi đơn.",
-    "sub": "Thử đưa một tin qua cổng xem sao. Dữ liệu minh hoạ.",
+    "sub": "Bấm vào một tin để xem mình kiểm tra những gì. Dữ liệu minh hoạ.",
     "items": [
-      "GoDart không bao giờ yêu cầu bạn đặt cọc để tìm việc.",
-      "Không tạo email ảo, không giả danh bạn.",
+      "GoDart không bao giờ bắt bạn đặt cọc để tìm việc.",
+      "Đơn gửi bằng thông tin thật của bạn, không tạo email ảo.",
       "Đừng gửi OTP hay thông tin ngân hàng cho nhà tuyển dụng.",
-      "Thấy tin lạ, bạn báo cáo ngay trên thẻ."
+      "Thấy tin lạ thì bấm báo cáo ngay trên thẻ."
     ],
-    "note": "Không hệ thống nào chặn được tuyệt đối. Gặp tin đáng ngờ, bạn vẫn nên tự kiểm tra thêm.",
+    "note": "Không cách kiểm tra nào chặn được hết tin lừa. Thấy nghi thì bạn cứ kiểm tra thêm trước khi nhận lời.",
     "checks": [
-      "Thông tin công ty rõ ràng",
-      "Mức lương hợp lý",
-      "Không đòi phí, đặt cọc",
-      "Không xin OTP, ngân hàng"
+      "Thông tin công ty",
+      "Mức lương",
+      "Phí và đặt cọc",
+      "OTP và ngân hàng"
     ],
     "cases": [
       {
-        "title": "Sales Executive",
-        "meta": "Sen Agency · 10 – 14 triệu ₫",
+        "title": "Nhân viên Kinh doanh",
+        "meta": "Nội thất Nhà Cau · 10 – 14 triệu ₫",
         "c1": true,
         "c2": true,
         "c3": true,
@@ -133,7 +133,7 @@
       },
       {
         "title": "CTV nhập liệu tại nhà",
-        "meta": "Không rõ công ty · 25 – 40 triệu ₫",
+        "meta": "Không ghi tên công ty · 25 – 40 triệu ₫",
         "c1": false,
         "c2": false,
         "c3": false,
@@ -141,19 +141,19 @@
       },
       {
         "title": "Nhân viên kho, đi làm ngay",
-        "meta": "Tin đăng lại · xin số tài khoản",
+        "meta": "Chép từ tin khác · xin số tài khoản",
         "c1": false,
         "c2": true,
         "c3": true,
         "c4": false
       }
     ],
-    "ok": "Qua cổng. Đơn được gửi.",
-    "hold": "Giữ lại. CV của bạn chưa đi đâu."
+    "ok": "Tin ổn. Đơn được gửi.",
+    "hold": "Mình giữ lại, chưa gửi CV của bạn."
   },
   "tracker": {
     "h2": "Đơn đi tới đâu, bạn biết tới đó.",
-    "sub": "Biết đơn nào đang chờ, đơn nào cần bạn trả lời, nơi nào hẹn phỏng vấn. Đơn bạn vừa quẹt ở demo phía trên cũng nằm trong danh sách này."
+    "sub": "Đơn nào đang chờ, đơn nào cần bạn trả lời, chỗ nào hẹn phỏng vấn, mở ra là thấy. Đơn bạn vừa quẹt ở đầu trang cũng nằm trong này."
   },
   "compare": {
     "h2": "Cùng đi tìm việc, khác đường bay.",
@@ -163,27 +163,27 @@
     "rows": [
       {
         "label": "Điền đơn",
-        "a": "Làm lại mỗi lần",
-        "b": "Tự động",
-        "c": "Tự động sau khi bạn quẹt phải"
+        "a": "Mỗi chỗ điền lại từ đầu",
+        "b": "Tự điền",
+        "c": "Tự điền sau khi bạn quẹt phải"
       },
       {
         "label": "Chọn việc",
-        "a": "Bạn chọn",
+        "a": "Bạn tự chọn",
         "b": "Thường gửi theo bộ lọc",
         "c": "Bạn chọn từng việc"
       },
       {
         "label": "Kiểm tra tin",
-        "a": "Bạn tự kiểm tra",
+        "a": "Bạn tự dò",
         "b": "Tuỳ công cụ",
-        "c": "Phải xác minh rồi mới gửi"
+        "c": "Xác minh xong mới gửi"
       },
       {
         "label": "Theo dõi đơn",
-        "a": "Tự ghi chép",
+        "a": "Tự nhớ hoặc ghi Excel",
         "b": "Tuỳ công cụ",
-        "c": "Có nhật ký, rút được khi còn chờ"
+        "c": "Xem một chỗ, còn chờ là rút được"
       }
     ],
     "mo1": "Đi vòng",
@@ -192,7 +192,7 @@
   },
   "employer": {
     "h2": "Bạn là nhà tuyển dụng?",
-    "body": "Tiếp cận ứng viên trẻ đã chủ động chọn vị trí của bạn. GoDart đang tìm những doanh nghiệp đầu tiên sẵn sàng công khai mức lương.",
+    "body": "Ứng viên tự chọn vị trí của bạn rồi mới nộp. GoDart đang tìm những doanh nghiệp đầu tiên chịu ghi rõ lương.",
     "cta": "Đăng ký nhà tuyển dụng"
   },
   "quotes": {

@@ -74,7 +74,7 @@ put('GATE_CASES', cases.map(function (x, i) {
   return '<button class="ticket" type="button" aria-pressed="' + (i === 0) + '"><b>' + esc(x.title) + '</b><small>' + esc(x.meta) + '</small></button>';
 }).join('\n'));
 put('GATE_CHECKS', c.safety.checks.map(function (t) {
-  return '<li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"></path></svg><span>' + esc(t) + '</span><em>Đạt</em></li>';
+  return '<li class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17.5 L19 7"></path></svg><span>' + esc(t) + '</span><em>Ổn</em></li>';
 }).join('\n'));
 if (!cases[0].checks.every(Boolean)) fail('Tin đầu tiên ở Cổng xác minh phải đạt cả 4 điểm.');
 put('GATE_JSON', json({ cases: cases, ok: c.safety.ok, hold: c.safety.hold }));

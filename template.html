@@ -234,7 +234,7 @@
   .mc .pay > b { font-size: 46px; } .mc .scale { width: 100%; height: 22px; margin: 4px 0 0; }
   .step .mc .verify { align-self: stretch; max-width: none; margin: auto -20px 0; padding: 12px 20px; font-size: 13.5px; white-space: nowrap; } .step .mc .pay { margin-top: 14px; font-size: 14px; }
   .step .mc .pay > span { font-size: 13px; }
-  .mstamp { position: absolute; inset: 0 0 auto auto; background: var(--orange); color: var(--navy); border-radius: 0 0 0 14px; padding: 7px 14px; font-weight: 800; font-size: 14px; }
+  .mstamp { position: absolute; inset: 0 0 auto auto; background: var(--orange); color: var(--navy); border-radius: 0 0 0 14px; padding: 5px 10px; font-weight: 800; font-size: 12px; }
   .scr-t { font-size: 21px; margin-bottom: 6px; letter-spacing: -.02em; }
   .tl { display: flex; gap: 14px; position: relative; padding-bottom: 14px; }
   .tl i { width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; flex-shrink: 0; border: 5px solid var(--pastel); }
@@ -471,15 +471,15 @@
           </div>
           <h3 id="j-title">{{job1.title}}</h3>
           <p class="pay"><b id="j-salary">{{job1.pay}}</b><span><span id="j-unit">{{job1.unit}}</span><br>/ tháng</span></p>
-          <div class="scale" aria-hidden="true"><i class="rng" id="j-rng"></i><i class="want"></i><small>Bạn muốn từ 10</small></div>
+          <div class="scale" aria-hidden="true"><i class="rng" id="j-rng"></i><i class="want"></i><small>Bạn muốn từ 10 triệu</small></div>
           <ul class="why" id="j-reasons">{{JOB1_REASONS}}</ul>
           <p class="verify"><span id="j-verify">Tin đã xác minh</span><span class="pips" id="j-pips" role="img" aria-label="Đạt 4 trên 4 điểm kiểm tra"><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"></polygon></svg><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"></polygon></svg><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"></polygon></svg><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"></polygon></svg></span></p>
           <span class="stamp stamp--yes" id="stamp-yes" aria-hidden="true">Ứng tuyển</span>
           <span class="stamp stamp--no" id="stamp-no" aria-hidden="true">Bỏ qua</span>
         </article>
         <div class="done" id="done" hidden>
-          <h3 id="done-title" tabindex="-1">Hết thẻ demo rồi</h3>
-          <p>Trong app, việc mới được gợi ý theo lựa chọn của bạn.</p>
+          <h3 id="done-title" tabindex="-1">Hết thẻ mẫu rồi</h3>
+          <p>Để lại liên hệ, mở nhóm dùng thử mới là mình nhắn bạn.</p>
           <a class="btn" href="#waitlist">{{header.cta}}</a>
           <button class="undo" type="button" id="restart">Quẹt lại từ đầu</button>
         </div>
@@ -514,20 +514,20 @@
           <div class="pf"><span class="logo">B</span><div><b>Hồ sơ của bạn</b><small>Người mới ra trường</small></div></div>
           <div class="row">CV_cua_ban.pdf <span>Đã tải lên</span></div>
           <div class="row">Mức lương <span>từ 10 triệu ₫</span></div>
-          <div class="chips"><span class="chip">Sales</span><span class="chip">Marketing</span><span class="chip">TP.HCM</span></div>
+          <div class="chips"><span class="chip">Kinh doanh</span><span class="chip">Marketing</span><span class="chip">TP.HCM</span></div>
           <div class="row row--on">Ứng tuyển tự động <i class="switch"></i></div>
         </div></div></li>
       <li class="step step--2"><div class="step-txt"><span class="n">2</span><h3>{{step2.title}}</h3><p>{{step2.body}}</p></div>
         <div class="phone" aria-hidden="true"><div class="scr scr--deck">
           <div class="mc mc--b"></div>
-          <div class="mc mc--a"><small>Sen Agency</small><b>Sales Executive</b><p class="pay"><b>10–14</b><span>triệu ₫<br>/ tháng</span></p><div class="scale"><i class="rng" style="left:25%;width:10%"></i><i class="want"></i></div><p class="verify"><span>Tin đã xác minh</span><span class="pips"><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"></polygon></svg><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"></polygon></svg><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"></polygon></svg><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"></polygon></svg></span></p><span class="mstamp">Ứng tuyển</span></div>
+          <div class="mc mc--a"><small>Nội thất Nhà Cau</small><b>Nhân viên Kinh doanh</b><p class="pay"><b>10–14</b><span>triệu ₫<br>/ tháng</span></p><div class="scale"><i class="rng" style="left:25%;width:10%"></i><i class="want"></i></div><p class="verify"><span>Tin đã xác minh</span><span class="pips"><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"></polygon></svg><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"></polygon></svg><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"></polygon></svg><svg viewBox="0 0 12 12" aria-hidden="true"><polygon points="2,1 11,6 2,11"></polygon></svg></span></p><span class="mstamp">Ứng tuyển</span></div>
         </div></div></li>
       <li class="step step--3"><div class="step-txt"><span class="n">3</span><h3>{{step3.title}}</h3><p>{{step3.body}}</p></div>
         <div class="phone" aria-hidden="true"><div class="scr">
           <b class="scr-t">Đơn của tôi</b>
           <div class="tl"><i class="on"></i><div><b>Tin đã xác minh</b><small>09:41</small></div></div>
           <div class="tl"><i class="on"></i><div><b>Vào hàng chờ</b><small>09:41</small></div></div>
-          <div class="tl"><i class="now"></i><div><b>Gửi bằng CV của bạn</b><small>Đang chuẩn bị</small></div></div>
+          <div class="tl"><i class="now"></i><div><b>Chờ gửi CV của bạn</b><small>Còn rút được</small></div></div>
           <div class="row">Đổi ý? <span class="st">Rút đơn</span></div>
         </div></div></li>
     </ol>
@@ -556,9 +556,9 @@
   <section class="tracker wrap">
     <div><h2>{{tracker.h2}}</h2><p class="lead">{{tracker.sub}}</p></div>
     <ul class="panel" id="panel" aria-label="Ví dụ danh sách đơn, dữ liệu minh hoạ">
-      <li><div class="firm-txt"><b>Nhân viên kế toán</b><small>Lam Trading</small></div><span class="st st--ask">Cần bạn</span><i class="bar" style="--p:2" aria-hidden="true"></i></li>
-      <li><div class="firm-txt"><b>Product Design Intern</b><small>Velo Fintech</small></div><span class="st st--iv">Phỏng vấn</span><i class="bar" style="--p:4" aria-hidden="true"></i></li>
-      <li><div class="firm-txt"><b>Chăm sóc khách hàng</b><small>Hạ Store</small></div><span class="st">Đã gửi</span><i class="bar" style="--p:3" aria-hidden="true"></i></li>
+      <li><div class="firm-txt"><b>Nhân viên Kế toán</b><small>Nông sản Thúng Mây Xanh</small></div><span class="st st--ask">Cần bạn</span><i class="bar" style="--p:2" aria-hidden="true"></i></li>
+      <li><div class="firm-txt"><b>Thực tập sinh Thiết kế</b><small>Đồ chơi Bảy Chong Chóng</small></div><span class="st st--iv">Phỏng vấn</span><i class="bar" style="--p:4" aria-hidden="true"></i></li>
+      <li><div class="firm-txt"><b>Chăm sóc khách hàng</b><small>Trà Gốc Mít</small></div><span class="st">Đã gửi</span><i class="bar" style="--p:3" aria-hidden="true"></i></li>
     </ul>
   </section>
 
@@ -623,7 +623,7 @@
       <div class="success" id="success" hidden>
         <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="52" cy="48" r="28" fill="none" stroke="#6FC0EF" stroke-width="12"></circle><polygon points="4,21 52,48 4,75" fill="#F26B2C"></polygon></svg>
         <h3 id="success-title" tabindex="-1">Đã giữ chỗ cho bạn</h3>
-        <p>GoDart sẽ liên hệ khi nhóm dùng thử tiếp theo mở.</p>
+        <p>Mở nhóm dùng thử tiếp theo, GoDart sẽ nhắn bạn.</p>
         <button type="button" id="again">Đăng ký thêm liên hệ khác</button>
       </div>
       <noscript><p class="note">Form cần JavaScript. Bạn có thể gửi thư tới {{footer.email}} để giữ chỗ.</p></noscript>
@@ -685,7 +685,7 @@
     $('j-rng').style.left = j.lo / 40 * 100 + '%'; $('j-rng').style.width = (j.hi - j.lo) / 40 * 100 + '%';
     $('j-reasons').textContent = '';
     j.reasons.forEach(function (r) { var li = document.createElement('li'); li.textContent = r; $('j-reasons').appendChild(li); });
-    text('j-verify', j.verified ? 'Tin đã xác minh' : 'Chưa xác minh');
+    text('j-verify', j.verified ? 'Tin đã xác minh' : 'Tin chưa xác minh');
     [].slice.call($('j-pips').children).forEach(function (p, i) { p.classList.toggle('off', i >= j.score); });
     $('j-pips').setAttribute('aria-label', 'Đạt ' + j.score + ' trên 4 điểm kiểm tra');
     card.classList.toggle('risky', !j.verified);
@@ -725,9 +725,9 @@
     setTimeout(function () {
       last = { node: null };
       hit(kind === 'go' ? (j.verified ? 'hit' : 'held') : '');
-      if (kind === 'go' && j.verified) { last.node = addApplication(j); say('Đơn ' + j.title + ' đã vào hàng chờ.', 'ok', true); count(); }
-      else if (kind === 'go') say('GoDart giữ đơn này lại: tin chưa xác minh, CV của bạn chưa gửi đi.', 'hold', true);
-      else if (kind === 'save') say('Đã lưu ' + j.title + ' để xem lại.', '', true);
+      if (kind === 'go' && j.verified) { last.node = addApplication(j); say('Đã đưa đơn ' + j.title + ' vào hàng chờ.', 'ok', true); count(); }
+      else if (kind === 'go') say('Tin chưa xác minh nên mình chưa gửi CV của bạn.', 'hold', true);
+      else if (kind === 'save') say('Đã lưu ' + j.title + '. Lúc nào rảnh bạn xem lại.', '', true);
       else say('Đã bỏ qua ' + j.title + '.', '', true);
       at += 1;
       card.classList.remove('moving');
@@ -744,7 +744,7 @@
     if (last.node) last.node.remove();
     count();
     last = null; at -= 1; hit(''); render();
-    say('Đã hoàn tác.', '', false);
+    say('Đã quay lại thẻ trước.', '', false);
     $('b-go').focus({ preventScroll: true });
   });
   $('restart').addEventListener('click', function () {
@@ -816,7 +816,7 @@
     rows.forEach(function (r, i) {
       r.className = cs.checks[i] ? 'ok' : 'bad';
       r.querySelector('path').setAttribute('d', cs.checks[i] ? 'M5 12.5 L10 17.5 L19 7' : 'M7 7 L17 17 M17 7 L7 17');
-      r.querySelector('em').textContent = cs.checks[i] ? 'Đạt' : 'Không đạt';
+      r.querySelector('em').textContent = cs.checks[i] ? 'Ổn' : 'Đáng ngờ';
     });
     text('verdict', pass ? gateData.ok : gateData.hold);
     gate.classList.add('run', pass ? 'pass' : 'stop');
