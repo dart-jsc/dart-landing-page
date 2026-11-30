@@ -212,7 +212,7 @@ dialog::backdrop { background: rgba(10, 24, 38, .62); }
   .main { grid-template-columns: minmax(0, 1fr); }
   .panel { border: 0; } .shell .view { display: none; } .shell.peek .panel { display: none; } .shell.peek .view:not([hidden]) { display: flex; }
   .rail { padding: 4px 6px; border: 0; border-top: 1px solid var(--border); overflow: visible; display: block; }
-  .rail ul { grid-template-columns: repeat(5, 1fr); gap: 2px; } .rail li button { padding: 6px 2px; font-size: 12px; gap: 1px; border-radius: 10px; } .rail .mk { right: 24%; top: 3px; } .rail .me { display: none; }
+  .rail ul { grid-template-columns: repeat(6, 1fr); gap: 2px; } .rail li button { padding: 6px 2px; font-size: 12px; gap: 1px; border-radius: 10px; } .rail .mk { right: 24%; top: 3px; } .rail .me { display: none; }
   .flip:not([hidden]) { display: block; position: fixed; right: 14px; bottom: 78px; z-index: 20; padding: 12px 20px; border-radius: 24px; background: var(--navy); color: #fff; font-weight: 700; box-shadow: 0 6px 18px rgba(10, 24, 38, .3); }
   .form { padding: 16px 18px 96px; } .crumb { padding: 12px 18px; }
   .top { gap: 4px; padding: 0 10px; } .top .brand em { display: none; } .top .state { margin-left: 4px; padding: 3px 10px; font-size: 13px; } .top .btn { padding: 6px 12px; }
@@ -224,3 +224,16 @@ dialog::backdrop { background: rgba(10, 24, 38, .62); }
 @media (max-width: 560px) { .top .brand span, .top .state:not(.has) { display: none; } }
 @media (max-width: 420px) { .login-box { padding: 26px 22px; } .top .state.has { max-width: 108px; overflow: hidden; text-overflow: ellipsis; } }
 @media (prefers-reduced-motion: reduce) { * { animation-duration: 0s !important; transition: none !important; } }
+
+/* Blog: ô chấm SEO, thanh định dạng */
+.score { border: 1.5px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 8px; background: var(--bg); }
+.score-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; } .score-h b { color: var(--navy); }
+.pill { font-size: 13px; font-weight: 800; padding: 2px 10px; border-radius: 12px; } .pill.good { background: var(--green-bg); color: var(--green); } .pill.mid { background: var(--warn-bg); color: var(--warn); } .pill.low { background: var(--error-bg); color: var(--error); }
+.score .mock { margin: 10px 0 8px; padding: 12px; }
+.score ul { display: grid; gap: 4px; font-size: 14px; } .score li { padding-left: 22px; position: relative; color: var(--ink); line-height: 1.4; }
+.score li::before { content: ''; position: absolute; left: 3px; top: 4px; width: 11px; height: 11px; border-radius: 50%; } .score li.ok::before { background: var(--green); } .score li.no::before { background: #fff; border: 2px solid #B85C00; } .score li.no { color: #6B3A00; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .tools .btn { min-height: 32px; padding: 2px 10px; font-size: 13.5px; }
+.in.md { font-family: inherit; font-size: 15px; line-height: 1.6; min-height: 320px; }
+.mdhelp { margin-top: 6px; font-size: 13.5px; color: var(--sub); } .mdhelp summary { cursor: pointer; font-weight: 600; } .mdhelp ul { padding-left: 18px; list-style: disc; margin-top: 4px; } .mdhelp code { font-size: 13px; }
+.item .nm + em:not(.bad) { margin-right: 4px; }
+@media (max-width: 920px) { .rail li button { font-size: 11px; white-space: nowrap; letter-spacing: -.01em; } }

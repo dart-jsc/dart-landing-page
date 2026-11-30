@@ -30,7 +30,7 @@
   var ICON = {
     up: 'M6 15l6-6 6 6', down: 'M6 9l6 6 6-6', x: 'M6 6l12 12M18 6L6 18', undo: 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3', redo: 'M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3',
     left: 'M15 6l-6 6 6 6', right: 'M9 6l6 6-6 6', home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', pen: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', clock: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', help: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1.9-1.1 1.8M12 16.5h.01',
-    gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM9 14.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', grip: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01'
+    doc: 'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6', bars: 'M5 20V10M12 20V4M19 20v-7', gear: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM9 14.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z', grip: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01'
   };
   function svg(name) {
     var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -166,7 +166,7 @@
   function after(o) {
     report = S.check(cur);
     saveDraft(); paintTop(); paintNav(); if (area === 'edit' || area === 'set') paintErrors();
-    if (o && o.redraw) paintForm(); else paintMock();
+    if (o && o.redraw) paintForm(); else { paintMock(); if (els.score && item && item.f.ids && els.form.contains(els.score)) els.score.replaceChildren(seoBox(get(cur, item.f.k + '.' + item.i))); }
     schedule();
   }
   function step(from, to) {
@@ -261,7 +261,7 @@
   }
 
   /* ===== Khung chính: thanh khu bên trái, một bảng sửa đi từng lớp, trang xem trước ===== */
-  var AREAS = [['home', 'Tổng quan', 'home'], ['edit', 'Sửa trang', 'pen'], ['set', 'Cài đặt', 'gear'], ['hist', 'Lịch sử', 'clock'], ['help', 'Trợ giúp', 'help']];
+  var AREAS = [['home', 'Tổng quan', 'home'], ['edit', 'Sửa trang', 'pen'], ['blog', 'Blog', 'doc'], ['set', 'Cài đặt', 'gear'], ['hist', 'Lịch sử', 'clock'], ['help', 'Trợ giúp', 'help']];
   function paintShell() {
     var sh = h('div', { class: 'shell' });
     els = { shell: sh };
@@ -291,21 +291,21 @@
     sh.append(h('header', { class: 'top' }, brand(), els.state, h('span', { class: 'sp' }), els.undo, els.redo, els.pub),
       els.rail, h('main', { class: 'main' }, els.panel, els.view, els.full), els.flip);
     app.replaceChildren(sh);
-    back = 1; pending = null; ready = [false, false]; shownOnce = false; scrollPos = { page: 0, privacy: 0 };
+    back = 1; pending = null; ready = [false, false]; shownOnce = false; scrollPos = {};
     report = S.check(cur);
     paint(); fit();
     if (window.ResizeObserver) new ResizeObserver(fit).observe(els.view);
   }
   function peek(on) { els.shell.classList.toggle('peek', on); els.flip.textContent = on ? 'Quay lại sửa' : 'Xem trước'; if (on) { fit(); focusPreview(); } }
   function paint() {
-    var split = area === 'edit' || area === 'set';
+    var split = area === 'edit' || area === 'set' || area === 'blog';
     els.shell.setAttribute('data-area', area);
     els.panel.hidden = els.view.hidden = els.flip.hidden = !split; els.full.hidden = split;
     els.canvas.hidden = view === 'seo'; els.mock.hidden = view !== 'seo';
     els.view.querySelector('.view-bar').hidden = view === 'seo';
     peek(false);
     paintTop(); paintNav(); paintForm();
-    if (split) fit();
+    if (split) { fit(); if (kind() !== drawn) schedule(); }
   }
   function paintTop() {
     var n = diff(base, cur).length;
@@ -328,8 +328,8 @@
   }
   function byId(id) { return S.sections.filter(function (s) { return s.id === id; })[0]; }
   function section() { return view ? byId(view) : null; }
-  function kind() { return view === 'privacy' ? 'privacy' : 'page'; }
-  function goArea(a) { var was = kind(); area = a; view = null; item = null; query = ''; paint(); (a === 'edit' || a === 'set' ? els.form : els.full).scrollTop = 0; if (kind() !== was) draw(); }
+  function kind() { return view === 'privacy' ? 'privacy' : view === 'posts' && item ? 'post:' + item.i : view === 'posts' || view === 'blog_home' || (area === 'blog' && !view) ? 'blog' : 'page'; }
+  function goArea(a) { var was = kind(); area = a; view = null; item = null; query = ''; paint(); (a === 'edit' || a === 'set' || a === 'blog' ? els.form : els.full).scrollTop = 0; if (kind() !== was) draw(); }
   // Mở một mục (và đúng ô nếu có đường dẫn)
   function go(id, path) {
     if (!view && area === byId(id).area) listTop = els.form.scrollTop;
@@ -376,7 +376,7 @@
 
   // Lớp 1: danh sách mục theo đúng thứ tự trên trang
   function paintList(box) {
-    els.bar.append(h('div', { class: 'ttl' }, h('h1', { text: area === 'edit' ? 'Sửa trang' : 'Cài đặt' })));
+    els.bar.append(h('div', { class: 'ttl' }, h('h1', { text: area === 'edit' ? 'Sửa trang' : area === 'blog' ? 'Blog' : 'Cài đặt' })));
     var res = h('div', {});
     if (area === 'edit') {
       var inp = h('input', { class: 'in find', type: 'search', placeholder: 'Tìm chữ trên trang', 'aria-label': 'Tìm chữ trên trang', value: query, on: { input: function () { query = inp.value; rows(); } } });
@@ -394,7 +394,7 @@
         if (z) res.append(h('h2', { class: 'zone', text: z }));
         res.append(h('ul', { class: 'secs' }, S.sections.filter(function (s) { return s.area === area && s.zone === z; }).map(function (s) {
           var bad = report.errors.filter(function (e) { return e.sec === s.id; }).length, off = !isShown(s);
-          var ex = s.ex ? [].concat(s.ex).map(function (p) { var v = get(cur, p); return Array.isArray(v) ? v.join(', ') : v; }).filter(Boolean).join(' ') : s.about || '';
+          var ex = s.id === 'posts' ? (cur.blog.length ? cur.blog.length + ' bài, ' + R.published(cur).length + ' đã đăng' : 'Chưa có bài') : s.ex ? [].concat(s.ex).map(function (p) { var v = get(cur, p); return Array.isArray(v) ? v.join(', ') : v; }).filter(Boolean).join(' ') : s.about || '';
           return h('li', {}, h('button', { type: 'button', class: 'sec' + (off ? ' off' : ''), 'data-sec': s.id, on: { click: function () { go(s.id); } } },
             h('span', { class: 'nm' }, h('b', { text: s.label }), ex ? h('small', { text: ex }) : null),
             bad ? h('em', { class: 'bad', text: bad + ' lỗi' }) : changes[s.id] ? h('em', { class: 'new', text: 'Đã sửa' }) : null, off ? h('em', { text: 'Đang ẩn' }) : null, svg('right')));
@@ -420,40 +420,58 @@
 
   // Lớp 2: một mục
   function paintSection(box, s) {
-    crumb(s.area === 'edit' ? 'Tất cả các mục' : 'Cài đặt', function () { var was = kind(); var from = view; view = null; item = null; paint(); els.form.scrollTop = listTop; var b = els.form.querySelector('[data-sec="' + from + '"]'); if (b) b.focus({ preventScroll: true }); if (was !== kind()) draw(); }, s.label);
+    crumb(s.area === 'edit' ? 'Tất cả các mục' : s.area === 'blog' ? 'Blog' : 'Cài đặt', function () { var was = kind(); var from = view; view = null; item = null; paint(); els.form.scrollTop = listTop; var b = els.form.querySelector('[data-sec="' + from + '"]'); if (b) b.focus({ preventScroll: true }); if (was !== kind()) draw(); }, s.label);
     if (s.help) box.append(h('p', { class: 'help', text: s.help }));
     var key = shownKey(s);
     if (key) {
       var sw = h('button', { type: 'button', class: 'sw', role: 'switch', 'aria-checked': String(isShown(s)), 'data-sw': s.id, on: { click: function () { change(key, !isShown(s), { redraw: true }); var b = els.form.querySelector('[data-sw]'); if (b) b.focus({ preventScroll: true }); } } }, h('span', {}, 'Hiện trên trang', h('small', { text: isShown(s) ? '' : 'Đang ẩn' })), h('i', {}));
       box.append(sw);
     }
-    var fs = s.fields.filter(function (f) { return f.k !== s.toggle; }), done = {};
-    fs.forEach(function (f) {
-      if (!f.sub) return box.append(field(f, f.k));
-      if (done[f.sub]) return;
-      done[f.sub] = true;
-      var id = s.id + '/' + f.sub, first = Object.keys(done).length === 1, open = folds[id] === undefined ? first : folds[id];
-      var inner = fs.filter(function (g) { return g.sub === f.sub; });
-      var body = h('div', { class: 'fold-b' }), d = h('details', { class: 'fold', 'data-fold': f.sub, open: open }, h('summary', {}, h('span', { text: f.sub }), h('em', { class: 'bad', hidden: true, text: 'Có lỗi' })), body);
-      inner.forEach(function (g) { body.append(field(g, g.k, inner.length === 1)); });
-      d.addEventListener('toggle', function () { folds[id] = d.open; if (d.open) [].forEach.call(d.querySelectorAll('textarea'), grow); });
-      box.append(d);
-    });
+    fieldset(box, s.fields.filter(function (f) { return f.k !== s.toggle; }), s.id, '');
     var sib = S.sections.filter(function (x) { return x.area === s.area; }), at_ = sib.indexOf(s);
     function near(x, cls) { return x ? h('button', { type: 'button', class: cls, on: { click: function () { go(x.id); } } }, cls === 'prev' ? svg('left') : null, h('span', { text: x.label }), cls === 'next' ? svg('right') : null) : h('span', {}); }
     box.append(h('nav', { class: 'near', 'aria-label': 'Mục trước và sau' }, near(sib[at_ - 1], 'prev'), near(sib[at_ + 1], 'next')));
   }
 
+  // Vẽ các ô, gom ô cùng nhóm vào một khối gập
+  function fieldset(box, fs, key, pre) {
+    var done = {}, flat = !fs.some(function (f) { return !f.sub; });
+    fs.forEach(function (f) {
+      if (!f.sub) return box.append(field(f, pre + f.k));
+      if (done[f.sub]) return;
+      done[f.sub] = true;
+      var id = key + '/' + f.sub, first = flat && Object.keys(done).length === 1, open = folds[id] === undefined ? first : folds[id];
+      var inner = fs.filter(function (g) { return g.sub === f.sub; });
+      var body = h('div', { class: 'fold-b' }), d = h('details', { class: 'fold', 'data-fold': f.sub, open: open }, h('summary', {}, h('span', { text: f.sub }), h('em', { class: 'bad', hidden: true, text: 'Có lỗi' })), body);
+      inner.forEach(function (g) { body.append(field(g, pre + g.k, inner.length === 1)); });
+      d.addEventListener('toggle', function () { folds[id] = d.open; if (d.open) [].forEach.call(d.querySelectorAll('textarea'), grow); });
+      box.append(d);
+    });
+  }
+  function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function today() { var d = new Date(Date.now() + 7 * 36e5); return d.toISOString().slice(0, 10); }
+  function fresh(f) { var o = clone(f.fresh || {}); if (f.ids) { o.id = newId(); o.date = today(); o.slug = S.slugify(o.title); } return o; }
+  // Ô chấm điểm SEO và xem thử Google cho một bài blog
+  function seoBox(p, path) {
+    var list = S.seoScore(p), ok = list.filter(function (x) { return x.ok; }).length, url = 'godart.vn/blog/' + (p.slug || '…') + '/', t = p.seo_title || p.title || '', d = p.summary || '';
+    return h('section', { class: 'score', 'aria-label': 'Chấm điểm SEO' },
+      h('div', { class: 'score-h' }, h('b', { text: 'Chấm SEO' }), h('span', { class: 'pill ' + (ok === list.length ? 'good' : ok >= list.length - 2 ? 'mid' : 'low'), text: ok + ' / ' + list.length })),
+      h('div', { class: 'mock' }, h('p', { class: 'g-u', text: url }), h('p', { class: 'g-t', text: Array.from(t).length > 60 ? Array.from(t).slice(0, 59).join('') + '…' : t }), h('p', { class: 'g-d', text: Array.from(d).length > 160 ? Array.from(d).slice(0, 159).join('') + '…' : d })),
+      h('ul', {}, list.map(function (x) { return h('li', { class: x.ok ? 'ok' : 'no' }, h('span', { class: 'sr', text: x.ok ? 'Đạt: ' : 'Chưa đạt: ' }), x.text); })));
+  }
+
   // Lớp 3: một thẻ trong danh sách
   function paintItem(box, s) {
     var f = item.f, i = item.i, path = f.k + '.' + i, arr = get(cur, f.k), o = arr[i], fixed = f.min === f.max;
-    var name = f.one.charAt(0).toUpperCase() + f.one.slice(1) + ' ' + (i + 1);
+    var name = f.ids ? (o.nhap === false ? 'Bài đã đăng' : 'Bài nháp') : f.one.charAt(0).toUpperCase() + f.one.slice(1) + ' ' + (i + 1);
     crumb(s.label, function () { item = null; paint(); focusPreview(); var b = els.form.querySelector('[data-item="' + path + '"] .sum'); if (b) b.focus(); }, name,
       h('div', { class: 'step' }, ic('left', 'Xem ' + f.one + ' trước', function () { item = { f: f, i: i - 1 }; paint(); focusPreview(); }, { disabled: i === 0 }), h('span', { text: (i + 1) + ' / ' + arr.length }), ic('right', 'Xem ' + f.one + ' sau', function () { item = { f: f, i: i + 1 }; paint(); focusPreview(); }, { disabled: i === arr.length - 1 })));
-    f.fields.forEach(function (g) { if ((g.when && !o[g.when]) || (g.unless && o[g.unless])) return; box.append(field(g, path + '.' + g.k)); });
+    if (f.ids) box.append(els.score = h('div', {}, seoBox(o, path)));
+    fieldset(box, f.fields.filter(function (g) { return !((g.when && !o[g.when]) || (g.unless && o[g.unless])); }), view + '/item', path + '.');
+    if (f.ids && o.nhap === false && o.slug) box.append(h('p', { class: 'hint' }, 'Bài đang ở ', h('a', { href: 'https://godart.vn/blog/' + o.slug + '/', target: '_blank', rel: 'noopener', text: 'godart.vn/blog/' + o.slug + '/' }), ' (sau khi đăng).'));
     if (fixed) return;
     box.append(h('div', { class: 'acts' },
-      btn('Nhân bản', function () { var a = clone(get(cur, f.k)); a.splice(i + 1, 0, clone(a[i])); item = { f: f, i: i + 1 }; change(f.k, a, { redraw: true }); els.form.scrollTop = 0; undoToast('Đã nhân bản, bạn đang sửa bản mới.'); }, '', { disabled: arr.length >= f.max }),
+      btn('Nhân bản', function () { var a = clone(get(cur, f.k)), cp = clone(a[i]); if (f.ids) { cp.id = newId(); cp.nhap = true; cp.slug = cp.slug ? cp.slug + '-ban-sao' : ''; cp.title += ' (bản sao)'; } a.splice(i + 1, 0, cp); item = { f: f, i: i + 1 }; change(f.k, a, { redraw: true }); els.form.scrollTop = 0; undoToast('Đã nhân bản, bạn đang sửa bản mới.'); }, '', { disabled: arr.length >= f.max }),
       btn('Xoá ' + f.one + ' này', function () { var a = clone(get(cur, f.k)); a.splice(i, 1); item = null; change(f.k, a, { redraw: true }); undoToast('Đã xoá ' + f.one + '.'); }, 'btn--danger', { disabled: arr.length <= f.min })));
     if (arr.length <= f.min) box.append(h('p', { class: 'hint', text: 'Phải giữ ít nhất ' + f.min + ' ' + f.one + ' nên chưa xoá được.' }));
     if (arr.length >= f.max) box.append(h('p', { class: 'hint', text: 'Đã đủ ' + f.max + ' ' + f.one + ' nên không thêm được.' }));
@@ -494,6 +512,7 @@
       var num = h('input', Object.assign(a11y, { class: 'in', inputmode: 'numeric', value: String(v == null ? '' : v), on: { focus: focus, input: function () { var n = num.value.trim() === '' ? null : Number(num.value); change(path, isNaN(n) ? num.value : n, { merge: true }); rg.value = n || 1; } } }));
       w.appendChild(h('div', { class: 'range' }, rg, num)); tail(); return w;
     }
+    if (f.t === 'hidden') return h('span', { hidden: true });
     if (f.t === 'image') { head('div'); w.appendChild(image(f, path)); tail(); return w; }
     head('label', { for: id });
     if (f.t === 'select') {
@@ -501,13 +520,39 @@
     } else if (f.t === 'num') {
       inp = h('input', Object.assign(a11y, { class: 'in', type: 'number', min: f.min, max: f.max, step: 1, value: String(v == null ? '' : v), on: { focus: focus, input: function () { change(path, inp.value === '' ? null : Number(inp.value), { merge: true }); } } }));
     } else {
-      inp = h(f.t === 'long' ? 'textarea' : 'input', Object.assign(a11y, { class: 'in', type: f.t === 'date' ? 'date' : f.t === 'long' ? null : 'text', inputmode: f.t === 'url' ? 'url' : f.t === 'email' ? 'email' : null, spellcheck: 'false', rows: f.t === 'long' ? f.rows || 3 : null, value: v == null ? '' : String(v), placeholder: f.t === 'url' ? 'https://' : null,
-        on: { focus: focus, input: function () { var x = inp.value; if (f.k !== 'body' || f.max < 2000) x = x.replace(/[\r\n]+/g, ' '); change(path, x, { merge: true }); counter(); grow(inp); paintMock(); },
+      var area_ = f.t === 'long' || f.t === 'md';
+      inp = h(area_ ? 'textarea' : 'input', Object.assign(a11y, { class: 'in' + (f.t === 'md' ? ' md' : ''), type: f.t === 'date' ? 'date' : area_ ? null : 'text', inputmode: f.t === 'url' ? 'url' : f.t === 'email' ? 'email' : null, spellcheck: 'false', rows: area_ ? f.rows || 3 : null, value: v == null ? '' : String(v), placeholder: f.t === 'url' ? 'https://' : f.t === 'path' ? '/' : null,
+        on: { focus: focus, input: function () { var x = inp.value; if (f.k !== 'body' || f.max < 2000) x = x.replace(/[\r\n]+/g, ' ');
+            if (f.pick) { var pk = new RegExp(f.pick, 'i').exec(x); if (pk && pk[1] !== x) { x = pk[1]; inp.value = x; } }
+            if (f.upper && x !== x.toUpperCase()) { x = x.toUpperCase(); inp.value = x; }
+            if (f.t === 'slug' && /[^a-z0-9-]/.test(x)) { x = S.slugify(x) + (/[\s-]$/.test(x) ? '-' : ''); inp.value = x; } var prev = get(cur, path); change(path, x, { merge: true }); counter(); grow(inp); paintMock();
+            // Đường dẫn bài đi theo tiêu đề cho tới khi người viết tự sửa
+            var sp = path.replace(/\.title$/, '.slug');
+            if (f.k === 'title' && item && item.f.ids && sp !== path) { var sl = get(cur, sp); if (!sl || sl === S.slugify(prev)) { change(sp, S.slugify(x), { merge: true }); var si = els.form.querySelector('[data-p="' + sp + '"] .in'); if (si) si.value = S.slugify(x); } } },
           blur: function () { var t = inp.value.trim(); if (t !== inp.value) { inp.value = t; change(path, t, { merge: true }); counter(); } } } }));
       setTimeout(function () { grow(inp); });
     }
-    w.appendChild(inp); counter(); tail();
+    if (f.t === 'md') w.appendChild(toolbar(inp, path));
+    w.appendChild(inp);
+    if (f.t === 'slug') w.appendChild(h('div', { class: 'under' }, btn('Lấy theo tiêu đề', function () { var t = S.slugify(get(cur, path.replace(/slug$/, 'title'))); inp.value = t; change(path, t); inp.focus(); }, 'btn--sm')));
+    if (f.t === 'md') w.appendChild(h('details', { class: 'mdhelp' }, h('summary', { text: 'Cách định dạng' }), h('ul', {}, ['## Tiêu đề nhỏ, ### tiêu đề nhỏ hơn', '**chữ đậm**', '- gạch đầu dòng, 1. danh sách có số', '> trích dẫn', '[chữ hiện ra](/duong-dan) hoặc [chữ](https://...)', 'Các đoạn cách nhau một dòng trống'].map(function (x) { return h('li', {}, h('code', { text: x })); }))));
+    counter(); tail();
     return w;
+  }
+  // Thanh nút cho người không nhớ cú pháp
+  function toolbar(ta, path) {
+    function wrapSel(a, b, ph) {
+      var s0 = ta.selectionStart, e0 = ta.selectionEnd, sel = ta.value.slice(s0, e0) || ph;
+      ta.setRangeText(a + sel + b, s0, e0, 'end'); ta.focus(); ta.dispatchEvent(new Event('input'));
+    }
+    function line(pre) {
+      var s0 = ta.selectionStart, st = ta.value.lastIndexOf('\n', s0 - 1) + 1;
+      ta.setRangeText(pre, st, st, 'end'); ta.focus(); ta.dispatchEvent(new Event('input'));
+    }
+    return h('div', { class: 'tools', role: 'toolbar', 'aria-label': 'Định dạng' },
+      btn('Tiêu đề nhỏ', function () { line('## '); }, 'btn--sm'), btn('Đậm', function () { wrapSel('**', '**', 'chữ đậm'); }, 'btn--sm'),
+      btn('Gạch đầu dòng', function () { line('- '); }, 'btn--sm'), btn('Trích dẫn', function () { line('> '); }, 'btn--sm'),
+      btn('Link', function () { var u = (window.prompt('Dán link (bắt đầu bằng / hoặc https://)', '/') || '').trim(); if (!u) return; if (!/^(\/(?!\/)|https:\/\/|#)/.test(u)) return toast('Link phải bắt đầu bằng / hoặc https://', { bad: true }); wrapSel('[', '](' + u + ')', 'chữ hiện ra'); }, 'btn--sm'));
   }
   function grow(el) { if (el.tagName === 'TEXTAREA' && el.scrollHeight > el.clientHeight) el.style.height = Math.min(el.scrollHeight + 4, 420) + 'px'; }
   function refocus(path) { var w = els.form.querySelector('[data-p="' + path + '"]'), el = w && w.querySelector('button, input, textarea, select'); if (el) el.focus({ preventScroll: true }); }
@@ -561,11 +606,11 @@
     arr.forEach(function (o, i) {
       var it = h('div', { class: 'item', 'data-item': path + '.' + i });
       it.append(dragging(it, path, i, put), h('button', { type: 'button', class: 'sum', on: { click: function () { item = { f: f, i: i }; paint(); els.form.scrollTop = 0; focusPreview(); els.bar.querySelector('.bk').focus({ preventScroll: true }); } } },
-        h('span', { class: 'nm' }, h('b', { text: o[f.title] || '(chưa có tên)' }), f.sub2 ? h('small', { text: o[f.sub2] || '' }) : null), h('em', { class: 'bad', hidden: true, text: 'Có lỗi' }), sort ? null : svg('right')));
+        h('span', { class: 'nm' }, h('b', { text: o[f.title] || '(chưa có tên)' }), f.sub2 ? h('small', { text: f.ids ? (o.date ? o.date.split('-').reverse().join('/') : '') + (o.slug ? ' · /blog/' + o.slug : '') : o[f.sub2] || '' }) : null), f.ids ? h('em', { class: o.nhap === false ? 'new' : '', text: o.nhap === false ? 'Đã đăng' : 'Nháp' }) : null, h('em', { class: 'bad', hidden: true, text: 'Có lỗi' }), sort ? null : svg('right')));
       if (sort) it.append.apply(it, arrows(path, i, arr.length, put));
       box.append(it);
     });
-    return h('div', {}, box, under(path, arr.length, fixed ? null : btn('Thêm ' + f.one, function () { var a = clone(get(cur, path)).concat([clone(f.fresh || {})]); item = { f: f, i: a.length - 1 }; sorting = null; change(path, a, { redraw: true }); els.form.scrollTop = 0; var i = els.form.querySelector('.in'); if (i) { i.focus(); if (i.select) i.select(); } }, 'btn--sm', { disabled: arr.length >= f.max, title: arr.length >= f.max ? 'Tối đa ' + f.max + ' ' + f.one : null })));
+    return h('div', {}, box, under(path, arr.length, fixed ? null : btn((f.ids ? 'Viết ' : 'Thêm ') + f.one + (f.ids ? ' mới' : ''), function () { var a = clone(get(cur, path)); if (f.newest) a.unshift(fresh(f)); else a.push(fresh(f)); item = { f: f, i: f.newest ? 0 : a.length - 1 }; sorting = null; change(path, a, { redraw: true }); els.form.scrollTop = 0; var i = els.form.querySelector('.in'); if (i) { i.focus(); if (i.select) i.select(); } }, 'btn--sm', { disabled: arr.length >= f.max, title: arr.length >= f.max ? 'Tối đa ' + f.max + ' ' + f.one : null })));
   }
 
   /* ===== Ảnh: cắt về đúng cỡ ngay trên máy ===== */
@@ -581,7 +626,7 @@
         var c = document.createElement('canvas'), k = Math.max(f.w / bmp.width, f.h / bmp.height), w = bmp.width * k, hh = bmp.height * k;
         c.width = f.w; c.height = f.h;
         var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, f.w, f.h); x.imageSmoothingQuality = 'high'; x.drawImage(bmp, (f.w - w) / 2, (f.h - hh) / 2, w, hh);
-        var name = '/uploads/anh-chia-se-' + Date.now().toString(36) + '.jpg';
+        var name = '/uploads/' + (f.k === 'cover' ? 'bia-' + (S.slugify(get(cur, path.replace(/cover$/, 'title'))).slice(0, 40) || 'bai') : 'anh-chia-se') + '-' + Date.now().toString(36) + '.jpg';
         var old = get(cur, path); delete images[old];
         images[name] = c.toDataURL('image/jpeg', .88);
         change(path, name, { redraw: true });
@@ -639,7 +684,7 @@
         h('section', { class: 'box' }, h('h2', { text: 'Đã đăng ký' }), h('p', { class: 'num' }, cnt, ' người'), h('p', { text: 'Số thật từ Google Sheet.' }))),
       h('h2', { class: 'zone', text: 'Việc hay làm' }),
       h('div', { class: 'tiles' }, [
-        ['Sửa câu tiêu đề', 'Dòng chữ lớn đầu trang', 'hero', 'hero.line1'], ['Đổi thẻ việc', 'Các thẻ để người xem quẹt', 'jobs'], ['Bật thông báo', 'Dải chữ trên cùng trang', 'thong_bao'], ['Thêm câu hỏi', 'Câu hỏi thường gặp', 'faq'], ['Đổi ảnh chia sẻ', 'Ảnh khi gửi link Zalo, Facebook', 'seo', 'seo.og_image'], ['Gắn mạng xã hội', 'TikTok, Instagram, Facebook', 'social', 'footer.tiktok']
+        ['Sửa câu tiêu đề', 'Dòng chữ lớn đầu trang', 'hero', 'hero.line1'], ['Đổi thẻ việc', 'Các thẻ để người xem quẹt', 'jobs'], ['Bật thông báo', 'Dải chữ trên cùng trang', 'thong_bao'], ['Thêm câu hỏi', 'Câu hỏi thường gặp', 'faq'], ['Đổi ảnh chia sẻ', 'Ảnh khi gửi link Zalo, Facebook', 'seo', 'seo.og_image'], ['Gắn mạng xã hội', 'TikTok, Instagram, Facebook', 'social', 'footer.tiktok'], ['Viết bài blog', 'Bài mới cho godart.vn/blog', 'posts'], ['Gắn Google Analytics', 'Đo lượt xem, Search Console', 'track']
       ].map(function (t) { return h('button', { type: 'button', class: 'tile', on: { click: function () { go(t[2], t[3]); } } }, h('b', { text: t[0] }), h('small', { text: t[1] })); })),
       notes()));
     fetch(COUNT).then(function (r) { return r.json(); }).then(function (j) { cnt.textContent = typeof j.count === 'number' ? j.count.toLocaleString('vi-VN') : '?'; }).catch(function () { cnt.textContent = '?'; });
@@ -691,6 +736,8 @@
     g('Ẩn hoặc hiện một mục', ul('ul', ['Mở mục đó, gạt nút Hiện trên trang ở đầu.', 'Mục ẩn vẫn giữ nội dung, gạt lại là hiện.']));
     g('Thêm, xoá, đổi chỗ', ul('ul', ['Thêm: nút Thêm ở cuối danh sách.', 'Nhân bản hoặc xoá: mở thẻ ra, hai nút nằm cuối thẻ.', 'Đổi chỗ: kéo dấu chấm ở đầu dòng, hoặc bấm Sắp xếp rồi dùng mũi tên.']));
     g('Giọng viết của GoDart', ul('ul', ['Xưng "mình", gọi "bạn". Câu ngắn, nói thẳng.', 'Có con số, có lý do. Viết "cách nhà bạn 4 km", đừng viết "vị trí thuận tiện".', 'Vui có chừng. Nói về lương, CV, lừa đảo thì nghiêm túc.', 'Tránh: cơ hội vàng, đột phá, cam kết 100%, ưu đãi, việc nhẹ lương cao.', 'Không bịa số liệu, lời khen hay tên công ty thật.']));
+    g('Viết bài blog', ul('ol', ['Vào Blog → Bài viết → Viết bài mới. Bài mới luôn là bản nháp.', 'Gõ tiêu đề, bấm Lấy theo tiêu đề để có đường dẫn, viết tóm tắt và nội dung. Dùng các nút Tiêu đề nhỏ, Đậm, Link nếu không nhớ cú pháp.', 'Đặt từ khoá chính trong nhóm SEO, rồi làm theo ô Chấm SEO ở đầu bài cho tới khi đạt hết.', 'Xong thì tắt Bản nháp, bấm Đăng lên trang. Menu và chân trang tự có link Blog, sitemap và RSS tự cập nhật.', 'Đổi đường dẫn hay xoá bài đã đăng, Studio tự thêm chuyển hướng 301.']));
+    g('Việc của team SEO', ul('ul', ['Tiêu đề, mô tả, ảnh chia sẻ trang chủ: Cài đặt → Google và ảnh chia sẻ.', 'Gắn Google Analytics, Tag Manager, mã Search Console: Cài đặt → Đo lường. Người xem phải bấm Đồng ý cookie thì mới đo.', 'Chuyển hướng 301: Cài đặt → Chuyển hướng.', 'Ẩn một trang hay một bài khỏi Google: gạt nút Ẩn khỏi Google trong trang hoặc bài đó.', 'Sitemap: godart.vn/sitemap.xml, RSS: godart.vn/feed.xml. Cả hai tự cập nhật.']));
     g('Thêm người cùng sửa', [h('p', { text: 'Người quản lý DecapBridge vào decapbridge.com, mở site GoDart, bấm Invite và nhập email người đó.' })]);
     g('Studio bị lỗi', [h('p', {}, 'Bản nháp vẫn nằm trên máy này. Cần sửa gấp thì dùng ', h('a', { href: '/admin-du-phong/', target: '_blank', rel: 'noopener', text: 'trang sửa dự phòng' }), '.')]);
   }
@@ -718,9 +765,23 @@
   }
 
   /* ===== Đăng ===== */
+  // Bài đã đăng mà đổi đường dẫn hoặc bị xoá: tự thêm chuyển hướng 301 để link cũ không chết
+  function autoRedirects() {
+    var added = [], live = function (p) { return p && p.nhap === false && p.slug; };
+    (base.blog || []).filter(live).forEach(function (old) {
+      var now = (cur.blog || []).filter(function (p) { return p.id && p.id === old.id; })[0], from = '/blog/' + old.slug + '/';
+      var to = now && live(now) ? '/blog/' + now.slug + '/' : now ? null : '/blog/';
+      if (!to || to === from) return;
+      if ((cur.redirects || []).some(function (r) { return r.from.replace(/\/+$/, '') === from.replace(/\/+$/, ''); })) return;
+      if ((cur.blog || []).some(function (p) { return live(p) && '/blog/' + p.slug + '/' === from; })) return;
+      cur.redirects = (cur.redirects || []).concat([{ from: from, to: to }]); added.push(from);
+    });
+    if (added.length) { report = S.check(cur); toast('Đã tự thêm ' + added.length + ' chuyển hướng 301 cho bài đổi đường dẫn hoặc bị xoá.', { ms: 7000 }); }
+  }
   function askPublish() {
     if (demo) return login();
     if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    if (!demo) autoRedirects();
     report = S.check(cur);
     var ch = diff(base, cur), kids = [];
     if (report.errors.length) {
@@ -817,7 +878,7 @@
   }
 
   /* ===== Xem trước: hai khung thay phiên để không chớp ===== */
-  var back = 1, ready = [false, false], pending = null, timer = null, shownOnce = false, scrollPos = { page: 0, privacy: 0 }, drawId = 0, drawn = '';
+  var back = 1, ready = [false, false], pending = null, timer = null, shownOnce = false, scrollPos = {}, drawId = 0, drawn = '';
   function front() { return els.frames[1 - back]; }
   function tell(msg) { if (els.frames && shownOnce) front().contentWindow.postMessage(msg, '*'); }
   function schedule() { clearTimeout(timer); timer = setTimeout(draw, 260); }
@@ -827,7 +888,9 @@
     if (!ready[back]) { pending = true; return; }
     var html, k = kind();
     try {
-      html = k === 'privacy' ? R.privacy(cur, tpl.privacy, { preview: true }) : R.page(cur, tpl.page, { preview: true });
+      html = k === 'privacy' ? R.privacy(cur, tpl.privacy, { preview: true }) : k === 'blog' ? R.blog(cur, tpl.blog, { preview: true }) : k.indexOf('post:') === 0 ? R.post(cur, tpl.blog, Number(k.slice(5)), { preview: true }) : R.page(cur, tpl.page, { preview: true });
+      // Ảnh vừa chọn chưa lên kho: xem trước bằng bản trên máy
+      Object.keys(images).forEach(function (src) { html = html.split('"' + src + '"').join('"' + images[src] + '"'); });
       els.stale.hidden = true;
     } catch (e) {
       els.stale.hidden = false; els.stale.textContent = 'Chưa xem trước được vì còn ô chưa đúng. Sửa xong là hiện lại.';
@@ -884,7 +947,7 @@
 
   /* ===== Khởi động ===== */
   function grab(f) { return fetch('/admin/' + f, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(f); return r.text(); }); }
-  function assets() { return tpl.page ? Promise.resolve() : Promise.all(['template.txt', 'privacy.txt', 'bridge.js'].map(grab)).then(function (a) { tpl = { page: a[0], privacy: a[1], bridge: a[2].replace(/<\//g, '<\\/') }; }); }
+  function assets() { return tpl.page ? Promise.resolve() : Promise.all(['template.txt', 'privacy.txt', 'blog.txt', 'bridge.js'].map(grab)).then(function (a) { tpl = { page: a[0], privacy: a[1], blog: a[2], bridge: a[3].replace(/<\//g, '<\\/') }; }); }
   function startDemo() {
     app.replaceChildren(h('p', { class: 'boot', text: 'Đang mở bản xem thử…' }));
     assets().then(function () { return grab('site.json'); }).then(function (t) { demo = true; base = JSON.parse(t); cur = clone(base); paintShell(); }).catch(function () { paintLogin('Chưa mở được bản xem thử. Bạn thử lại sau nhé.'); });
@@ -903,8 +966,9 @@
           note = 'Trang đã có người sửa từ lúc bạn lưu nháp. Đã gộp bản nháp vào bản mới' + (m.clash.length ? ', ' + m.clash.length + ' chỗ trùng giữ theo bạn.' : '.');
         }
         dropImages();
-        var missing = cur.seo.og_image !== base.seo.og_image && !images[cur.seo.og_image];
-        if (missing) cur.seo.og_image = base.seo.og_image;
+        var known = JSON.stringify(base);
+        if (cur.seo.og_image !== base.seo.og_image && !images[cur.seo.og_image]) cur.seo.og_image = base.seo.og_image;
+        (cur.blog || []).forEach(function (p) { if (p.cover && !images[p.cover] && known.indexOf(JSON.stringify(p.cover)) < 0) p.cover = ''; });
       }
       paintShell();
       if (note && dirty()) toast(note, { ms: 7000 });

@@ -12,8 +12,8 @@
 <title>{{seo.title}}</title>
 <meta name="description" content="{{seo.description}}">
 <link rel="canonical" href="https://godart.vn/">
-<meta property="og:title" content="{{seo.title}}">
-<meta property="og:description" content="{{seo.description}}">
+<meta property="og:title" content="{{OG_TITLE}}">
+<meta property="og:description" content="{{OG_DESC}}">
 <meta property="og:url" content="https://godart.vn/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GoDart">
@@ -23,12 +23,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GoDart – App tìm việc kiểu quẹt cho người trẻ Việt Nam">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{seo.title}}">
-<meta name="twitter:description" content="{{seo.description}}">
+<meta name="twitter:title" content="{{OG_TITLE}}">
+<meta name="twitter:description" content="{{OG_DESC}}">
 <meta name="twitter:image" content="{{OG_IMAGE}}">
 <meta name="theme-color" content="#142C42">
 <meta name="color-scheme" content="only light">
-<script type="application/ld+json">{{JSONLD}}</script>
+{{HEAD_EXTRA}}<script type="application/ld+json">{{JSONLD}}</script>
 <link rel="icon" type="image/png" href="/favicon-256.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -467,6 +467,7 @@
       <!--s:safety--><a href="#safety">{{header.m_safety}}</a><!--/s:safety-->
       <!--s:employer--><a href="#employer">{{header.m_employer}}</a><!--/s:employer-->
       <!--s:faq--><a href="#faq">{{header.m_faq}}</a><!--/s:faq-->
+      {{BLOG_NAV}}
       <a class="btn" href="#waitlist">{{header.cta}}</a>
     </nav>
   </div>
@@ -667,8 +668,8 @@
       <p class="tag">{{footer.tagline}}</p>
     </div>
     <div class="foot-cols">
-      <nav aria-label="Chân trang"><p class="foot-title">GoDart</p><!--s:how--><a href="#how">{{header.m_how}}</a><!--/s:how--><!--s:safety--><a href="#safety">{{header.m_safety}}</a><!--/s:safety--><!--s:employer--><a href="#employer">{{header.m_employer}}</a><!--/s:employer--><!--s:faq--><a href="#faq">{{header.m_faq}}</a><!--/s:faq--></nav>
-      <nav aria-label="Hỗ trợ"><p class="foot-title">Hỗ trợ</p><a href="mailto:{{footer.email}}">{{footer.email}}</a><a href="/quyen-rieng-tu">Quyền riêng tư</a></nav>
+      <nav aria-label="Chân trang"><p class="foot-title">GoDart</p><!--s:how--><a href="#how">{{header.m_how}}</a><!--/s:how--><!--s:safety--><a href="#safety">{{header.m_safety}}</a><!--/s:safety--><!--s:employer--><a href="#employer">{{header.m_employer}}</a><!--/s:employer--><!--s:faq--><a href="#faq">{{header.m_faq}}</a><!--/s:faq-->{{BLOG_NAV}}</nav>
+      <nav aria-label="Hỗ trợ"><p class="foot-title">Hỗ trợ</p><a href="mailto:{{footer.email}}">{{footer.email}}</a><a href="/quyen-rieng-tu">Quyền riêng tư</a>{{COOKIE_LINK}}</nav>
       {{SOCIAL}}
     </div>
   </div>
@@ -946,5 +947,6 @@
   render();
 })();
 </script>
+{{ANALYTICS}}
 </body>
 </html>

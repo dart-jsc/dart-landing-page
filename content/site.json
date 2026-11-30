@@ -2,7 +2,13 @@
   "seo": {
     "title": "GoDart – App tìm việc kiểu quẹt cho người trẻ Việt Nam",
     "description": "Quẹt phải, GoDart ứng tuyển giúp bạn, chỉ vào tin đã xác minh. Lương rõ trước khi quẹt, mọi đơn ở một chỗ. Đăng ký trải nghiệm sớm.",
-    "og_image": "/og-image.png"
+    "og_image": "/og-image.png",
+    "og_title": "",
+    "og_description": "",
+    "gsc": "",
+    "ga4": "",
+    "gtm": "",
+    "consent": "GoDart dùng cookie đo lượt xem để biết trang nào hữu ích. Bạn đồng ý không?"
   },
   "header": {
     "cta": "Đăng ký sớm",
@@ -331,6 +337,37 @@
         "h2": "Quyền của bạn",
         "body": "Bạn có thể xem, sửa, rút lại đồng ý hoặc yêu cầu xoá thông tin bằng cách gửi thư tới hello@godart.vn."
       }
-    ]
-  }
+    ],
+    "title": "Thông báo quyền riêng tư – Danh sách chờ GoDart",
+    "description": "GoDart thu thập gì khi bạn đăng ký danh sách chờ, dùng để làm gì và cách yêu cầu xoá.",
+    "noindex": false
+  },
+  "redirects": [],
+  "blog_home": {
+    "h1": "Blog GoDart",
+    "intro": "Mẹo tìm việc, cách nhận diện tin tuyển dụng lừa đảo và chuyện lương cho người mới đi làm.",
+    "title": "Blog GoDart – Mẹo tìm việc cho người trẻ",
+    "description": "Mẹo tìm việc, nhận diện tin tuyển dụng lừa đảo và chuyện lương cho người mới đi làm, từ đội GoDart.",
+    "nav": "Blog"
+  },
+  "blog": [
+    {
+      "id": "mau1",
+      "title": "Bài mẫu: cách viết một bài trên blog GoDart",
+      "slug": "bai-mau-cach-viet-bai",
+      "date": "2026-11-30",
+      "author": "Đội GoDart",
+      "tags": [
+        "Hướng dẫn"
+      ],
+      "summary": "Bài mẫu cho team nội dung: cách chia ý, chèn link, gạch đầu dòng. Bài này là bản nháp nên không hiện trên godart.vn.",
+      "keyword": "",
+      "cover": "",
+      "cover_alt": "",
+      "seo_title": "",
+      "nhap": true,
+      "noindex": false,
+      "body": "Đoạn đầu nên trả lời ngay điều người đọc tìm. Nhắc từ khoá chính một lần ở đây.\n\n## Tiêu đề nhỏ bắt đầu bằng hai dấu #\n\nMỗi đoạn cách nhau một dòng trống. Chữ **đậm** bọc trong hai dấu sao.\n\n- Gạch đầu dòng bắt đầu bằng dấu gạch ngang\n- Mỗi dòng một ý\n\n1. Danh sách có số thì bắt đầu bằng 1.\n2. Rồi 2.\n\n> Câu trích dẫn bắt đầu bằng dấu >\n\nLink viết thế này: [đăng ký trải nghiệm sớm](/#waitlist). Link ra ngoài phải bắt đầu bằng https://.\n\n### Tiêu đề nhỏ hơn dùng ba dấu #\n\nXong bài thì tắt Bản nháp rồi bấm Đăng lên trang."
+    }
+  ]
 }

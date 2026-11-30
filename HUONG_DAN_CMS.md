@@ -70,6 +70,8 @@ Khi ai đó bấm Publish trên /admin: CMS ghi thay đổi vào `content/site.j
 | Lỡ tay, chưa đăng | Mũi tên Hoàn tác, hoặc Ctrl + Z |
 | Lỡ tay, đã đăng | Lịch sử → Xem → Khôi phục vào bản nháp → đăng lại |
 | Thông báo ngắn trên đầu trang | Sửa trang → Thanh thông báo, có hẹn ngày tự ẩn |
+| Viết bài blog | Blog → Bài viết → Viết bài mới (xem HUONG_DAN_SEO.md) |
+| Gắn Google Analytics, Search Console, chuyển hướng 301 | Cài đặt (xem HUONG_DAN_SEO.md) |
 | Đổi ảnh khi gửi link Zalo, Facebook | Cài đặt → Google và ảnh chia sẻ |
 
 - Bản nháp tự lưu trên máy đang dùng, tắt máy mở lại vẫn còn. Chỉ nên mở Studio ở một tab.

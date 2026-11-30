@@ -20,10 +20,14 @@ let c, html, priv;
 try { c = JSON.parse(raw); } catch (e) { fail('content/site.json không đúng định dạng: ' + e.message); }
 const bad = schema.check(c).errors;
 if (bad.length) fail('\n' + bad.map(e => ' - ' + e.msg + ' (' + e.path + ')').join('\n'));
-if (!fs.existsSync(path.join(ROOT, 'static', c.seo.og_image))) fail('Không tìm thấy ảnh chia sẻ ' + c.seo.og_image);
+[c.seo.og_image].concat((c.blog || []).map(p => p.cover)).filter(Boolean).forEach(function (img) {
+  if (!fs.existsSync(path.join(ROOT, 'static', img))) fail('Không tìm thấy ảnh ' + img);
+});
 try {
   html = render.page(c, read('template.html'));
   priv = render.privacy(c, read('privacy.template.html'));
+  var btpl = read('blog.template.html'), list = render.published(c);
+  var blogPages = list.length ? [['blog/index.html', render.blog(c, btpl)]].concat(list.map(p => ['blog/' + p.slug + '/index.html', render.post(c, btpl, c.blog.indexOf(p))])) : [];
 } catch (e) { fail(e.message); }
 
 /* ---------- Ghi dist/ ---------- */
@@ -34,16 +38,18 @@ fs.mkdirSync(DIST, { recursive: true });
 fs.cpSync(path.join(ROOT, 'static'), DIST, { recursive: true });
 out('index.html', html);
 out('quyen-rieng-tu.html', priv);
+blogPages.forEach(x => out(x[0], x[1]));
+const ex = render.extras(c, new Date().toISOString().slice(0, 10));
+if (ex.feed) out('feed.xml', ex.feed);
+if (ex.redirects) out('_redirects', ex.redirects);
 // Trang quản trị dùng đúng bộ dựng và khung thiết kế của lần build này
 ['schema.js', 'render.js'].forEach(f => out('admin/' + f, read('lib/' + f)));
 out('admin/template.txt', read('template.html'));
 out('admin/privacy.txt', read('privacy.template.html'));
+out('admin/blog.txt', read('blog.template.html'));
 out('admin/site.json', raw);
 out('admin-du-phong/config.yml', decap(schema.sections));
 // Trang quản trị đọc file này để biết bản mới đã lên chưa
 out('version.json', JSON.stringify({ content: crypto.createHash('sha256').update(raw.replace(/\r\n/g, '\n')).digest('hex'), built: new Date().toISOString() }));
-const today = new Date().toISOString().slice(0, 10);
-out('sitemap.xml',
-  '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  ['https://godart.vn/', 'https://godart.vn/quyen-rieng-tu'].map(u => '  <url><loc>' + u + '</loc><lastmod>' + today + '</lastmod></url>\n').join('') + '</urlset>\n');
-console.log('OK: dist/index.html (' + Buffer.byteLength(html) + ' bytes)');
+out('sitemap.xml', ex.sitemap);
+console.log('OK: dist/index.html (' + Buffer.byteLength(html) + ' bytes), blog ' + list.length + ' bài');

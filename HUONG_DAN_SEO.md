@@ -1,32 +1,51 @@
-# SEO GoDart — trạng thái & việc cần làm
+# SEO GoDart: làm gì, ở đâu
 
-## Đã có sẵn trong code (tự chạy mỗi lần build)
+Mọi việc dưới đây làm trong **GoDart Studio** (godart.vn/admin), không cần sửa code.
 
-- **Title/description** tối ưu từ khoá — sửa được qua CMS `/admin` → mục "SEO".
-- **JSON-LD** (dữ liệu có cấu trúc cho Google): Organization + WebSite + **FAQPage** (tự sinh từ các câu FAQ trong CMS — sửa FAQ là schema tự cập nhật).
-- **Thẻ share mạng xã hội**: Open Graph + Twitter card + ảnh `og-image.png` 1200×630 chuẩn brand (hiện khi share link lên Facebook/Zalo/Messenger/TikTok bio).
-- **robots.txt** (chặn index trang /admin) + **sitemap.xml** (build tự sinh, tự cập nhật ngày) + canonical.
-- Nền tảng tốt sẵn có: HTML ngữ nghĩa, 1 thẻ h1 duy nhất, `lang="vi"`, mobile-friendly, trang nhẹ ~70KB không ảnh nặng → Core Web Vitals gần như chắc chắn xanh.
+## Bản đồ
 
-## Việc cần làm 1 lần sau khi deploy (Long, ~20 phút)
+| Việc | Ở đâu trong Studio |
+|---|---|
+| Title, meta description trang chủ | Cài đặt → Google và ảnh chia sẻ → Trên Google |
+| Tiêu đề, mô tả, ảnh khi gửi link (Open Graph) | Cài đặt → Google và ảnh chia sẻ → Khi gửi link |
+| Google Analytics 4, Tag Manager | Cài đặt → Đo lường và Search Console |
+| Xác minh Search Console | Cùng chỗ trên, dán thẻ meta Google đưa, Studio tự lấy mã |
+| Chuyển hướng 301 | Cài đặt → Chuyển hướng 301 |
+| Title, mô tả, ẩn khỏi Google trang quyền riêng tư | Cài đặt → Trang quyền riêng tư → Trên Google |
+| Viết, sửa bài blog | Blog → Bài viết |
+| Title, mô tả trang godart.vn/blog | Blog → Trang mục lục blog |
+| FAQ (có dữ liệu FAQPage cho Google) | Sửa trang → Câu hỏi thường gặp |
 
-1. **Google Search Console** — https://search.google.com/search-console:
-   - Add property → chọn **Domain** → nhập `godart.vn`.
-   - Google đưa 1 bản ghi **TXT** → vào Cloudflare → DNS → Records → Add record → Type TXT, Name `@`, dán giá trị → Save → quay lại GSC bấm Verify.
-   - Sau khi verify: menu **Sitemaps** → nhập `sitemap.xml` → Submit.
-   - Menu **URL Inspection** → nhập `https://godart.vn/` → **Request Indexing** (xin Google index sớm).
-2. **Kiểm tra ảnh share**: dán `https://godart.vn` vào https://developers.facebook.com/tools/debug/ (bấm Scrape Again nếu chưa thấy ảnh). Zalo tự đọc og:image.
-3. **Kiểm tra FAQ schema**: dán URL vào https://search.google.com/test/rich-results — phải thấy "FAQ" hợp lệ.
+## Blog
 
-## Hiểu đúng kỳ vọng cho landing 1 trang
+- Bài mới luôn là **bản nháp**. Tắt Bản nháp rồi bấm Đăng lên trang thì bài mới lên `godart.vn/blog/<đường-dẫn>/`.
+- Ô **Chấm SEO** ở đầu mỗi bài kiểm tra: độ dài tiêu đề, độ dài mô tả, độ dài bài (từ 600 chữ), có tiêu đề nhỏ, có link nội bộ, alt ảnh bìa, và từ khoá chính có trong tiêu đề, mô tả, đoạn đầu, đường dẫn. Kèm xem thử kết quả trên Google.
+- Mỗi bài tự có: canonical, Open Graph, dữ liệu BlogPosting và BreadcrumbList, mục lục khi có từ 3 tiêu đề nhỏ, gợi ý bài cùng chủ đề, link về form đăng ký.
+- Tự cập nhật: `sitemap.xml` (có ngày đăng), `feed.xml` (RSS), link Blog trên menu và chân trang.
+- **Đổi đường dẫn hoặc xoá bài đã đăng**: Studio tự thêm chuyển hướng 301, link cũ không chết.
+- Ảnh bìa tự cắt về 1200 × 630 và dùng luôn làm ảnh khi chia sẻ.
+- Bài bật "Ẩn khỏi Google" vẫn đọc được nhưng có noindex và không vào sitemap.
 
-- Trang này sẽ thắng các tìm kiếm **thương hiệu** ("godart", "godart app", "app godart tìm việc") sau 1–2 tuần được index.
-- Các từ khoá cạnh tranh cao ("tìm việc làm", "việc làm TP.HCM"…) do các sàn lớn thống trị — landing 1 trang không đấu được, và **không nên** nhồi từ khoá vào trang.
-- Đòn bẩy SEO thật của GoDart nằm ở **giai đoạn 2**: blog tiếng Việt trên godart.vn (mẹo tìm việc, nhận diện tin tuyển dụng lừa đảo, mức lương theo ngành cho fresher…) — đúng chủ đề "chống lừa đảo" vừa là moat thương hiệu vừa là cụm từ khoá ít cạnh tranh. Khi làm blog, mô hình template+CMS hiện tại mở rộng được.
-- Trước mắt, traffic chính vẫn nên đến từ TikTok/social theo GTM plan — SEO là kênh tích luỹ dài hạn.
+## Đo lường và cookie
+
+- Có mã GA4 hoặc GTM thì trang hiện hộp hỏi cookie. **Chỉ khi người xem bấm Đồng ý** mới tải Google Analytics. Chân trang có link "Tuỳ chọn cookie" để đổi ý.
+- Trước khi gắn mã: sửa trang quyền riêng tư (đang ghi "không đặt cookie quảng cáo hay công cụ theo dõi"). Studio nhắc nếu quên.
+- Gắn GA4 bên trong Tag Manager thì để trống ô GA4, tránh đếm hai lần.
+
+## Việc làm một lần (Long hoặc team SEO)
+
+1. **Search Console**: xác minh bằng DNS (TXT trên Cloudflare) hoặc dán thẻ meta vào Studio. Sau đó Sitemaps → nhập `sitemap.xml` → Submit.
+2. **Kiểm tra ảnh share**: dán link vào https://developers.facebook.com/tools/debug/ → Scrape Again.
+3. **Kiểm tra dữ liệu có cấu trúc**: https://search.google.com/test/rich-results với trang chủ (FAQ) và một bài blog (BlogPosting).
+
+## Kỳ vọng
+
+- Trang chủ thắng các tìm kiếm thương hiệu ("godart", "app godart").
+- Từ khoá lớn ("tìm việc làm") do các sàn lớn giữ. Blog nên nhắm cụm ít cạnh tranh, đúng thế mạnh: nhận diện tin tuyển dụng lừa đảo, lương fresher theo ngành, mẹo phỏng vấn lần đầu.
+- Không nhồi từ khoá, không bịa số liệu hay lời khen. Giữ giọng GoDart (xem Studio → Trợ giúp).
 
 ## Lưu ý kỹ thuật
 
-- `og-image.png` nằm ở `static/` — thay ảnh khác thì giữ đúng kích thước 1200×630 và tên file.
-- `static/` được copy nguyên vào web khi build — file SEO tĩnh mới (vd file verify) cứ bỏ vào đây.
-- Đổi title/description qua CMS là đủ, đừng sửa trong template.
+- Blog lưu trong `content/site.json` (mảng `blog`). Khi quá khoảng 150 bài nên tách ra file riêng.
+- Khung trang blog: `blog.template.html`. Định dạng bài: `lib/render.js` (hàm `md`), chỉ nhận link bắt đầu bằng `/`, `#` hoặc `https://`.
+- Chuyển hướng ghi ra `dist/_redirects` (Netlify đọc).
