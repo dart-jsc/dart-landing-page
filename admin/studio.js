@@ -119,10 +119,14 @@
     return fetch(GATE + path, { method: opt.method || 'GET', cache: 'no-store', headers: Object.assign({ Authorization: 'Bearer ' + session.token }, opt.body ? { 'Content-Type': 'application/json; charset=utf-8' } : {}), body: opt.body ? JSON.stringify(opt.body) : undefined })
       .catch(function () { throw Object.assign(new Error('Không kết nối được. Bạn kiểm tra mạng rồi thử lại.'), { status: 0 }); })
       .then(function (r) {
-        if (r.status === 401 && !retried && session.refresh) return token({ grant_type: 'refresh_token', refresh_token: session.refresh }).then(function () { return api(path, opt, true); }, function () { throw Object.assign(new Error('Phiên đăng nhập đã hết.'), { status: 401 }); });
         return r.json().catch(function () { return {}; }).then(function (j) {
-          if (!r.ok) throw Object.assign(new Error(r.status === 401 ? 'Phiên đăng nhập đã hết.' : r.status === 403 ? 'Tài khoản này chưa có quyền sửa trang.' : 'Kho nội dung báo lỗi ' + r.status + (j.message || j.msg ? ': ' + (j.message || j.msg) : '')), { status: r.status });
-          return j;
+          if (r.ok) return j;
+          var why = String(j.message || j.msg || j.error_description || j.error || '');
+          // 401 có hai nghĩa: mã đăng nhập của mình hỏng, hoặc chìa khoá GitHub của DecapBridge hỏng
+          var git = /bad credentials|reissue|github|requires authentication|resource not accessible/i.test(why) && !/bearer token|invalid token/i.test(why);
+          if (r.status === 401 && !git && !retried && session.refresh) return token({ grant_type: 'refresh_token', refresh_token: session.refresh }).then(function () { return api(path, opt, true); }, function () { throw Object.assign(new Error('Phiên đăng nhập đã hết.'), { status: 401, why: why }); });
+          if (git) throw Object.assign(new Error('DecapBridge chưa vào được kho GitHub của GoDart (máy chủ báo: "' + why + '"). Thường là chìa khoá GitHub của site đã hết hạn: người quản lý vào decapbridge.com, mở site GoDart, cấp lại GitHub token.'), { status: 502, why: why });
+          throw Object.assign(new Error(r.status === 401 ? 'Phiên đăng nhập đã hết.' : r.status === 403 ? 'Tài khoản này chưa có quyền sửa trang.' : 'Kho nội dung báo lỗi ' + r.status + (why ? ': ' + why : '')), { status: r.status, why: why });
         });
       });
   }
@@ -906,7 +910,7 @@
       if (note && dirty()) toast(note, { ms: 7000 });
       saveDraft(); paintTop();
     }).catch(function (e) {
-      if (e.status === 401) { store(sessionStorage, K.tok, null); session = null; return paintLogin('Phiên đăng nhập đã hết. Bạn đăng nhập lại nhé.'); }
+      if (e.status === 401) { store(sessionStorage, K.tok, null); session = null; return paintLogin('Phiên đăng nhập đã hết. Bạn đăng nhập lại nhé.' + (e.why ? ' (Máy chủ báo: ' + e.why + ')' : '')); }
       app.replaceChildren(h('main', { class: 'login' }, h('div', { class: 'login-box' }, brand(), h('h1', { text: 'Chưa mở được' }), h('p', { class: 'err', role: 'alert', text: e.message || 'Có lỗi lạ.' }), btn('Thử lại', start, 'btn--go'), h('button', { type: 'button', class: 'link', text: 'Đăng xuất', on: { click: logout } }))));
     });
   }
