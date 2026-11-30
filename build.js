@@ -41,6 +41,7 @@ out('quyen-rieng-tu.html', priv);
 blogPages.forEach(x => out(x[0], x[1]));
 const ex = render.extras(c, new Date().toISOString().slice(0, 10));
 if (ex.feed) out('feed.xml', ex.feed);
+out('llms.txt', ex.llms);
 if (ex.redirects) out('_redirects', ex.redirects);
 // Trang quản trị dùng đúng bộ dựng và khung thiết kế của lần build này
 ['schema.js', 'render.js'].forEach(f => out('admin/' + f, read('lib/' + f)));

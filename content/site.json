@@ -352,6 +352,311 @@
   },
   "blog": [
     {
+      "id": "a1",
+      "slug": "dau-hieu-tin-tuyen-dung-lua-dao",
+      "keyword": "dấu hiệu tin tuyển dụng lừa đảo",
+      "tags": [
+        "An toàn",
+        "Tìm việc"
+      ],
+      "title": "8 dấu hiệu tin tuyển dụng lừa đảo cần dừng lại ngay",
+      "summary": "8 dấu hiệu tin tuyển dụng lừa đảo hay gặp: đòi đặt cọc, lương cao bất thường, chỉ nhắn qua Zalo, xin OTP. Kèm cách kiểm tra một tin trong 5 phút.",
+      "body": "Các dấu hiệu tin tuyển dụng lừa đảo hay gặp nhất gồm 8 điều: đòi tiền trước, lương cao bất thường so với việc, không ghi tên công ty, chỉ liên lạc qua Zalo hay Telegram, hối thúc quyết định ngay, xin OTP hoặc thông tin ngân hàng, giữ giấy tờ gốc, và nhận người mà không cần phỏng vấn. Gặp một dấu hiệu, bạn nên kiểm tra kỹ. Gặp từ hai dấu hiệu, mình khuyên bạn dừng lại.\n\n## Vì sao người mới đi làm hay bị nhắm tới\n\nNgười mới ra trường cần việc nhanh, chưa quen mức lương thị trường và ngại hỏi lại nhà tuyển dụng. Các bài cảnh báo trên báo chí cho thấy kẻ gian hay nhắm vào sinh viên, người nội trợ và người tìm việc làm thêm, với lời mời kiểu \"việc nhẹ lương cao\", làm tại nhà, nhận tiền mỗi ngày.\n\n## 8 dấu hiệu cần dừng lại\n\n1. **Đòi tiền trước khi nhận việc.** Phí giữ chỗ, phí đồng phục, phí hồ sơ, tiền đặt cọc \"để đảm bảo trách nhiệm\". Bộ luật Lao động 2019 cấm người sử dụng lao động bắt người lao động đặt cọc bằng tiền hoặc tài sản. Xem thêm bài [đòi đặt cọc khi xin việc có hợp pháp không](/blog/dat-coc-khi-xin-viec-giu-bang-goc/).\n2. **Lương cao bất thường so với việc.** Nhập liệu tại nhà mà hứa 25–40 triệu mỗi tháng là không khớp với thị trường. So với [lương tối thiểu vùng 2026](/blog/luong-toi-thieu-vung-2026/) và mặt bằng các tin cùng vị trí để thấy độ chênh.\n3. **Không ghi tên công ty, hoặc tên công ty không tra ra được.** Tin thật thường có tên pháp nhân, địa chỉ, trang web. Tin lừa hay ghi \"công ty lớn\", \"tập đoàn đa quốc gia\" mà không có tên.\n4. **Chỉ liên lạc qua Zalo, Telegram, Facebook cá nhân.** Không có email theo tên miền công ty, không có số tổng đài, không có văn phòng để đến phỏng vấn.\n5. **Hối thúc quyết định ngay.** \"Chỉ còn 2 suất\", \"phải chuyển khoản trong hôm nay\". Áp lực thời gian là để bạn không kịp hỏi ai.\n6. **Xin mã OTP, mật khẩu, số tài khoản kèm ảnh CCCD hai mặt.** Không công việc nào cần OTP của bạn. Đây là dấu hiệu chiếm đoạt tài khoản.\n7. **Đòi giữ bản gốc CCCD, bằng cấp.** Luật cũng cấm việc này. Công ty chỉ được xem bản gốc để đối chiếu và nhận bản sao.\n8. **Nhận ngay, không phỏng vấn, không hợp đồng.** Việc thật cần biết bạn là ai. Việc nhận bất kỳ ai, không giấy tờ, thường không phải việc thật.\n\n## Kiểm tra một tin trong 5 phút\n\n- Tra tên công ty trên Cổng thông tin quốc gia về đăng ký doanh nghiệp, xem mã số thuế, địa chỉ và tình trạng hoạt động.\n- Tìm tên công ty kèm từ \"lừa đảo\" hoặc \"review\" để xem người khác đã gặp chưa.\n- Gọi số tổng đài hoặc gửi email tới địa chỉ trên trang web chính thức của công ty để hỏi tin đó có phải của họ không. Kẻ gian hay mạo danh doanh nghiệp thật.\n- So mức lương với các tin cùng vị trí, cùng khu vực.\n- Đọc lại tin: có mô tả công việc cụ thể, yêu cầu rõ ràng, quyền lợi rõ ràng không.\n\n## Lỡ chuyển tiền rồi thì sao\n\nLàm ngay trong vài phút đầu: gọi ngân hàng yêu cầu tra soát, chụp lại toàn bộ tin nhắn và biên lai, rồi trình báo công an. Các bước chi tiết có trong bài [bị lừa khi tìm việc online phải làm gì](/blog/bi-lua-khi-tim-viec-online-phai-lam-gi/).\n\n## GoDart làm gì với tin đáng ngờ\n\nGoDart đang phát triển với nguyên tắc: tin chưa xác minh thì không gửi đơn. Mỗi tin được kiểm tra thông tin công ty, mức lương, việc đòi phí và việc xin OTP, ngân hàng. Không cách kiểm tra nào chặn được hết, nên bạn vẫn nên tự xem lại 8 dấu hiệu trên. Bạn có thể thử [cổng xác minh trên trang chủ](/#safety).\n\n## Nguồn tham khảo\n\n- [Báo Nhân Dân: Cảnh báo thủ đoạn mạo danh để mời chào tuyển dụng việc làm](https://nhandan.vn/ocop/canh-bao-thu-doan-lua-dao-bang-mao-danh-de-moi-chao-tuyen-dung-viec-lam-post759380.html)\n- [Báo Lào Cai: Dấu hiệu nhận diện lừa đảo tuyển dụng cộng tác viên online](https://baolaocai.vn/dau-hieu-nhan-dien-va-bien-phap-phong-tranh-lua-dao-tuyen-dung-cong-tac-vien-online-post387693.html)\n- [VietnamWorks: Cảnh báo các trường hợp lừa đảo ứng viên qua hoạt động tuyển dụng](https://www.vietnamworks.com/hrinsider/js-canh-bao-cac-truong-hop-tiep-can-lua-dao-ung-vien-thong-qua-hoat-dong-tuyen-dung.html)",
+      "faq": [
+        {
+          "q": "Tin tuyển dụng đòi đặt cọc có phải lừa đảo không?",
+          "a": "Rất có thể. Bộ luật Lao động 2019 cấm người sử dụng lao động yêu cầu người lao động đặt cọc bằng tiền hoặc tài sản. Việc thật không bắt bạn trả tiền để được nhận."
+        },
+        {
+          "q": "Làm sao biết một công ty tuyển dụng có thật?",
+          "a": "Tra tên và mã số thuế trên Cổng thông tin quốc gia về đăng ký doanh nghiệp, rồi liên hệ qua số điện thoại hoặc email trên trang web chính thức để hỏi tin đó có phải của họ không."
+        },
+        {
+          "q": "Nhà tuyển dụng xin mã OTP có sao không?",
+          "a": "Có. Không công việc nào cần mã OTP của bạn. Đưa OTP là có thể mất quyền kiểm soát tài khoản ngân hàng hoặc mạng xã hội."
+        }
+      ],
+      "author": "Đội GoDart",
+      "date": "2026-11-30",
+      "updated": "",
+      "cover": "",
+      "cover_alt": "",
+      "seo_title": "",
+      "nhap": false,
+      "noindex": false
+    },
+    {
+      "id": "a2",
+      "slug": "dat-coc-khi-xin-viec-giu-bang-goc",
+      "keyword": "đặt cọc khi xin việc",
+      "tags": [
+        "An toàn",
+        "Quyền lợi"
+      ],
+      "title": "Bị đòi đặt cọc khi xin việc, giữ bằng gốc: luật nói gì?",
+      "summary": "Bị đòi đặt cọc khi xin việc hay bị giữ bằng gốc, CCCD là việc Bộ luật Lao động 2019 cấm. Cách nhận ra các tên gọi khác của đặt cọc và cách xử lý.",
+      "body": "Bị đòi đặt cọc khi xin việc là trái luật. Bộ luật Lao động 2019 cấm người sử dụng lao động yêu cầu người lao động thực hiện biện pháp bảo đảm bằng tiền hoặc tài sản khác, và cấm giữ bản chính giấy tờ tùy thân, văn bằng, chứng chỉ của người lao động. Hai việc này nằm ở Điều 17 của Bộ luật. Nếu một nơi tuyển dụng đòi một trong hai thứ, bạn nên coi đó là tín hiệu đỏ.\n\n## Điều 17 cấm những gì\n\nTheo Điều 17 Bộ luật Lao động 2019, khi giao kết và thực hiện hợp đồng lao động, người sử dụng lao động không được:\n\n- Giữ bản chính giấy tờ tùy thân, văn bằng, chứng chỉ của người lao động.\n- Yêu cầu người lao động thực hiện biện pháp bảo đảm bằng tiền hoặc tài sản khác cho việc thực hiện hợp đồng lao động.\n- Buộc người lao động thực hiện hợp đồng lao động để trả nợ cho người sử dụng lao động.\n\nVi phạm các điều này có thể bị xử phạt hành chính và buộc trả lại giấy tờ, tiền cho người lao động.\n\n## Những cái tên khác của \"đặt cọc\"\n\nÍt nơi viết thẳng chữ đặt cọc. Bạn sẽ gặp các tên gọi như:\n\n- Phí giữ chỗ, phí giữ suất\n- Phí hồ sơ, phí xét duyệt\n- Tiền đồng phục, tiền thẻ nhân viên phải đóng trước\n- Tiền \"ký quỹ\" cho công việc cộng tác viên bán hàng\n- Tiền mua hàng trước để \"làm nhiệm vụ\" rồi hoàn lại\n\nTên gì thì bản chất vẫn là bạn trả tiền để được nhận việc. Đây cũng là dấu hiệu số một trong bài [8 dấu hiệu tin tuyển dụng lừa đảo](/blog/dau-hieu-tin-tuyen-dung-lua-dao/).\n\n## Công ty được làm gì với giấy tờ của bạn\n\nCông ty được xem bản chính để đối chiếu và nhận bản sao có chứng thực hoặc bản chụp. Họ không được giữ lại bản chính, kể cả khi nói là \"giữ giúp\" hay \"giữ đến hết thử việc\".\n\n## Gặp chuyện này thì làm gì\n\n1. **Không chuyển tiền, không nộp bản gốc.** Hỏi lại bằng văn bản (tin nhắn, email) khoản tiền đó là gì và căn cứ vào đâu. Câu trả lời mập mờ là đủ để bạn rút lui.\n2. **Lưu bằng chứng.** Chụp tin tuyển dụng, tin nhắn, số tài khoản họ đưa.\n3. **Nếu đã nộp tiền hoặc giấy tờ:** yêu cầu trả lại bằng văn bản. Không được thì liên hệ thanh tra lao động thuộc Sở Nội vụ nơi công ty đặt trụ sở, hoặc trình báo công an nếu có dấu hiệu lừa đảo.\n4. **Cảnh báo người khác** bằng cách đánh giá trung thực trên các trang việc làm.\n\n## Trường hợp hay gây nhầm lẫn\n\nMột số việc như học nghề, đào tạo có thu học phí theo hợp đồng đào tạo riêng. Khoản này khác với việc bắt đặt cọc để được làm. Nếu không chắc, bạn đọc kỹ hợp đồng, hỏi người có kinh nghiệm hoặc tư vấn pháp lý miễn phí trước khi ký.\n\n## Nguồn tham khảo\n\n- [Luật Minh Khuê: Người sử dụng lao động có được giữ bản chính giấy tờ, văn bằng của người lao động?](https://luatminhkhue.vn/nguoi-su-dung-lao-dong-co-duoc-quyen-giu-ban-chinh-giay-to-tuy-than-van-bang-chung-chi-cua-nguoi-lao-dong-hay-khong.aspx)\n- [Thư Viện Pháp Luật: Quy định cấm giữ giấy tờ gốc của người lao động](https://thuvienphapluat.vn/hoi-dap-phap-luat/quy-dinh-cam-giu-giay-to-goc-cua-nguoi-lao-dong-98309.html)\n- [LuatVietnam: Công ty giữ bằng gốc của nhân viên bị phạt thế nào?](https://luatvietnam.vn/lao-dong-tien-luong/cong-ty-giu-bang-goc-cua-nhan-vien-562-89355-article.html)\n\nBài này là thông tin chung, không thay cho tư vấn pháp lý cho trường hợp cụ thể.",
+      "faq": [
+        {
+          "q": "Công ty bắt đặt cọc khi đi làm có đúng luật không?",
+          "a": "Không. Khoản 2 Điều 17 Bộ luật Lao động 2019 cấm người sử dụng lao động yêu cầu người lao động thực hiện biện pháp bảo đảm bằng tiền hoặc tài sản khác."
+        },
+        {
+          "q": "Công ty có được giữ bằng đại học gốc không?",
+          "a": "Không. Công ty chỉ được xem bản chính để đối chiếu và nhận bản sao. Giữ bản chính văn bằng, giấy tờ tùy thân là hành vi bị cấm theo Điều 17."
+        },
+        {
+          "q": "Đã nộp tiền đặt cọc rồi thì đòi lại thế nào?",
+          "a": "Yêu cầu trả lại bằng văn bản và giữ toàn bộ bằng chứng. Nếu không được, liên hệ thanh tra lao động nơi công ty đặt trụ sở hoặc trình báo công an nếu có dấu hiệu lừa đảo."
+        }
+      ],
+      "author": "Đội GoDart",
+      "date": "2026-11-30",
+      "updated": "",
+      "cover": "",
+      "cover_alt": "",
+      "seo_title": "",
+      "nhap": false,
+      "noindex": false
+    },
+    {
+      "id": "a3",
+      "slug": "luong-thu-viec-va-thoi-gian-thu-viec",
+      "keyword": "lương thử việc",
+      "tags": [
+        "Quyền lợi",
+        "Lương"
+      ],
+      "title": "Lương thử việc ít nhất bao nhiêu? Thử việc tối đa bao lâu?",
+      "summary": "Lương thử việc ít nhất bằng 85% lương chính thức. Thử việc tối đa 60 ngày với việc cần bằng cao đẳng trở lên, 30 ngày với trung cấp. Giải thích kèm ví dụ.",
+      "body": "Theo Bộ luật Lao động 2019, lương thử việc ít nhất bằng 85% mức lương của công việc đó. Thời gian thử việc tối đa phụ thuộc trình độ công việc: 60 ngày với việc cần trình độ cao đẳng trở lên, 30 ngày với việc cần trình độ trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ, và 6 ngày làm việc với việc khác. Mỗi công việc chỉ được thử việc một lần.\n\n## Lương thử việc: 85% là mức sàn\n\nĐiều 26 Bộ luật Lao động 2019 quy định tiền lương thử việc do hai bên thỏa thuận nhưng ít nhất bằng 85% mức lương của công việc đó.\n\n**Ví dụ:** vị trí nhân viên marketing có lương chính thức 12 triệu đồng. Lương thử việc thấp nhất là 12 × 85% = 10,2 triệu đồng. Công ty có thể trả cao hơn, kể cả trả đủ 100%.\n\nLương thử việc cũng không được thấp hơn [lương tối thiểu vùng](/blog/luong-toi-thieu-vung-2026/) nơi bạn làm việc.\n\n## Thời gian thử việc tối đa\n\nĐiều 25 chia theo tính chất công việc:\n\n| Loại công việc | Tối đa |\n|---|---|\n| Người quản lý doanh nghiệp | 180 ngày |\n| Việc cần trình độ cao đẳng trở lên | 60 ngày |\n| Việc cần trình độ trung cấp, công nhân kỹ thuật, nhân viên nghiệp vụ | 30 ngày |\n| Việc khác | 6 ngày làm việc |\n\nHợp đồng lao động dưới 1 tháng thì không áp dụng thử việc.\n\n## Thử việc xong thì sao\n\nKhi hết thời gian thử việc, công ty phải báo kết quả cho bạn. Nếu đạt, hai bên tiếp tục giao kết hợp đồng lao động (hoặc tiếp tục hợp đồng đã ký nếu thử việc nằm trong hợp đồng). Nếu không đạt, hợp đồng thử việc chấm dứt. Trong thời gian thử việc, mỗi bên đều có thể chấm dứt mà không cần báo trước và không phải bồi thường.\n\n## Những chiêu cần để ý\n\n- **Thử việc không lương** hoặc \"thử việc 3 tháng\" với vị trí nhân viên: không đúng quy định.\n- **Thử việc hai lần** cho cùng một công việc: luật chỉ cho thử việc một lần.\n- **Ghi lương thử việc rất thấp rồi hứa tăng sau**: tính thử xem có dưới 85% lương chính thức không.\n- **Không có giấy tờ gì về thử việc**: nên có thỏa thuận thử việc bằng văn bản ghi rõ lương, thời gian, công việc.\n\n## Hỏi gì trước khi nhận việc\n\n1. Lương chính thức là bao nhiêu, lương thử việc bao nhiêu phần trăm?\n2. Thử việc bao lâu, tiêu chí đạt là gì?\n3. Thử việc có ký văn bản không?\n4. Sau thử việc ký hợp đồng loại gì, có [đóng bảo hiểm](/blog/nguoi-moi-di-lam-dong-bao-hiem-bao-nhieu/) không?\n\nNgại hỏi lương? Bài [cách hỏi lương khi phỏng vấn](/blog/cach-hoi-luong-khi-phong-van/) có sẵn mẫu câu.\n\n## Nguồn tham khảo\n\n- [Thư Viện Pháp Luật: Lương thử việc tối thiểu năm 2026 là bao nhiêu?](https://thuvienphapluat.vn/lao-dong-tien-luong/luong-thu-viec-toi-thieu-nam-2026-la-bao-nhieu-590666-59992.html)\n- [Thư Viện Pháp Luật: Được thử việc tối đa mấy lần đối với một công việc?](https://thuvienphapluat.vn/lao-dong-tien-luong/duoc-thu-viec-toi-da-may-lan-doi-voi-mot-cong-viec-58816.html)\n- [Thư Viện Pháp Luật: Lương thử việc thấp hơn lương tối thiểu vùng được không?](https://thuvienphapluat.vn/lao-dong-tien-luong/luong-thu-viec-thap-hon-luong-toi-thieu-vung-duoc-khong-24578.html)\n\nBài này là thông tin chung, không thay cho tư vấn pháp lý cho trường hợp cụ thể.",
+      "faq": [
+        {
+          "q": "Lương thử việc tối thiểu là bao nhiêu phần trăm?",
+          "a": "Ít nhất 85% mức lương của công việc đó, theo Điều 26 Bộ luật Lao động 2019. Hai bên có thể thỏa thuận cao hơn."
+        },
+        {
+          "q": "Sinh viên mới ra trường thử việc tối đa bao lâu?",
+          "a": "Với công việc cần trình độ cao đẳng trở lên, thời gian thử việc tối đa là 60 ngày. Việc cần trình độ trung cấp là 30 ngày."
+        },
+        {
+          "q": "Công ty có được cho thử việc hai lần không?",
+          "a": "Không. Mỗi công việc chỉ được thử việc một lần."
+        }
+      ],
+      "author": "Đội GoDart",
+      "date": "2026-11-30",
+      "updated": "",
+      "cover": "",
+      "cover_alt": "",
+      "seo_title": "",
+      "nhap": false,
+      "noindex": false
+    },
+    {
+      "id": "a4",
+      "slug": "luong-toi-thieu-vung-2026",
+      "keyword": "lương tối thiểu vùng 2026",
+      "tags": [
+        "Lương",
+        "Quyền lợi"
+      ],
+      "title": "Lương tối thiểu vùng 2026: bảng mức lương 4 vùng",
+      "summary": "Lương tối thiểu vùng 2026: vùng I 5.310.000 đồng/tháng, vùng II 4.730.000, vùng III 4.140.000, vùng IV 3.700.000, theo Nghị định 293/2025/NĐ-CP.",
+      "body": "Lương tối thiểu vùng 2026 áp dụng từ ngày 1/1/2026, theo tháng là 5.310.000 đồng ở vùng I, 4.730.000 đồng ở vùng II, 4.140.000 đồng ở vùng III và 3.700.000 đồng ở vùng IV. Mức này được quy định tại Nghị định 293/2025/NĐ-CP. Đây là mức thấp nhất công ty được trả cho người làm đủ thời giờ làm việc bình thường, kể cả khi thử việc.\n\n## Bảng lương tối thiểu vùng 2026\n\n| Vùng | Theo tháng | Theo giờ |\n|---|---|---|\n| Vùng I | 5.310.000 đồng | 25.500 đồng |\n| Vùng II | 4.730.000 đồng | 22.700 đồng |\n| Vùng III | 4.140.000 đồng | 19.900 đồng |\n| Vùng IV | 3.700.000 đồng | 17.800 đồng |\n\nMức cũ áp dụng từ 1/7/2024 theo Nghị định 74/2024/NĐ-CP là 4.960.000, 4.410.000, 3.860.000 và 3.450.000 đồng/tháng.\n\n## Mình thuộc vùng nào\n\nVùng được xác định theo nơi bạn làm việc, không theo hộ khẩu. Danh sách phường, xã của từng vùng nằm ở phụ lục Nghị định 293/2025/NĐ-CP, đã cập nhật theo 34 tỉnh, thành sau sắp xếp. Ví dụ ở Hà Nội, các phường nội thành như Hoàn Kiếm, Ba Đình, Cửa Nam thuộc vùng I. Nếu công ty có chi nhánh ở vùng khác, chi nhánh áp dụng mức của nơi chi nhánh đặt.\n\n## Lương tối thiểu áp dụng cho ai\n\n- Người làm việc theo hợp đồng lao động.\n- Áp dụng cho mức lương trả theo công việc hoặc chức danh, chưa tính phụ cấp, thưởng.\n- Trả theo giờ thì dùng mức lương giờ ở bảng trên.\n\n## Lương tối thiểu không phải lương \"đáng nhận\"\n\nMức tối thiểu là sàn pháp lý, không phải mức thị trường. Nhiều vị trí văn phòng ở thành phố lớn trả cao hơn hẳn. Khi so lương, bạn nên xem thêm các tin cùng vị trí, cùng khu vực. Một tin hứa trả gấp năm, gấp mười mức thị trường cho việc đơn giản là [dấu hiệu đáng ngờ](/blog/dau-hieu-tin-tuyen-dung-lua-dao/).\n\n## Ví dụ: làm theo giờ ở vùng I\n\nBạn làm thêm ở một cửa hàng thuộc vùng I, được trả theo giờ. Mức thấp nhất cửa hàng được trả là 25.500 đồng mỗi giờ. Làm 4 tiếng một ca thì một ca ít nhất 102.000 đồng. Nếu cửa hàng trả 20.000 đồng một giờ, mức đó thấp hơn lương tối thiểu vùng.\n\nVới việc trả theo tháng, mức 5.310.000 đồng là cho người làm đủ số giờ làm việc bình thường trong tháng. Làm thêm giờ, làm đêm, làm ngày nghỉ lễ được tính thêm theo quy định riêng, không gộp vào mức tối thiểu này.\n\n## Liên quan tới thử việc và bảo hiểm\n\n- [Lương thử việc](/blog/luong-thu-viec-va-thoi-gian-thu-viec/) phải từ 85% lương chính thức và không thấp hơn lương tối thiểu vùng.\n- Mức lương đóng [bảo hiểm xã hội](/blog/nguoi-moi-di-lam-dong-bao-hiem-bao-nhieu/) cũng không được thấp hơn lương tối thiểu vùng.\n\n## Có thay đổi từ 2027 không\n\nCó thông tin về việc điều chỉnh lương tối thiểu vùng từ năm 2027. GoDart sẽ cập nhật bài này khi có văn bản chính thức có hiệu lực.\n\n## Nguồn tham khảo\n\n- [LuatVietnam: Mức lương tối thiểu vùng chi tiết của 34 tỉnh, thành từ 01/01/2026](https://luatvietnam.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-cua-34-tinh-thanh-tu-01-01-2026-562-103349-article.html)\n- [Thư Viện Pháp Luật: Mức lương tối thiểu vùng từ ngày 01/01/2026 là bao nhiêu?](https://thuvienphapluat.vn/lao-dong-tien-luong/muc-luong-toi-thieu-vung-tu-ngay-112026-la-bao-nhieu-50877.html)\n- [Báo Pháp luật: Chính phủ quyết định tăng lương tối thiểu vùng từ 1/1/2026](https://baophapluat.vn/chinh-phu-quyet-dinh-tang-luong-toi-thieu-vung-tu-1-1-2026.html)",
+      "faq": [
+        {
+          "q": "Lương tối thiểu vùng 1 năm 2026 là bao nhiêu?",
+          "a": "5.310.000 đồng/tháng, hoặc 25.500 đồng/giờ, áp dụng từ 1/1/2026 theo Nghị định 293/2025/NĐ-CP."
+        },
+        {
+          "q": "Lương thử việc có được thấp hơn lương tối thiểu vùng không?",
+          "a": "Không. Lương thử việc phải từ 85% lương chính thức và vẫn không được thấp hơn mức lương tối thiểu vùng."
+        },
+        {
+          "q": "Xác định vùng lương theo hộ khẩu hay nơi làm việc?",
+          "a": "Theo nơi người lao động làm việc, dựa trên danh sách phường, xã trong phụ lục Nghị định 293/2025/NĐ-CP."
+        }
+      ],
+      "author": "Đội GoDart",
+      "date": "2026-11-30",
+      "updated": "",
+      "cover": "",
+      "cover_alt": "",
+      "seo_title": "",
+      "nhap": false,
+      "noindex": false
+    },
+    {
+      "id": "a5",
+      "slug": "bi-lua-khi-tim-viec-online-phai-lam-gi",
+      "keyword": "bị lừa khi tìm việc online",
+      "tags": [
+        "An toàn"
+      ],
+      "title": "Bị lừa khi tìm việc online: làm gì trong 30 phút đầu",
+      "summary": "Bị lừa khi tìm việc online, lỡ chuyển tiền hay đưa thông tin? Thứ tự xử lý: chặn dòng tiền, khóa tài khoản, lưu bằng chứng, báo ngân hàng và công an.",
+      "body": "Khi bị lừa khi tìm việc online, tức là bạn vừa chuyển tiền hoặc đưa thông tin cho một tin tuyển dụng giả, việc gấp nhất là chặn dòng tiền: gọi ngay tổng đài ngân hàng để yêu cầu tra soát và hỗ trợ phong tỏa. Sau đó đổi mật khẩu, khóa các tài khoản có thể bị lộ, lưu toàn bộ bằng chứng và trình báo công an. Làm càng sớm, khả năng giữ lại tiền càng cao.\n\n## Phút 0–10: chặn tiền và chặn truy cập\n\n1. **Gọi tổng đài ngân hàng** của tài khoản đã chuyển tiền đi. Nói rõ bạn bị lừa, đọc mã giao dịch, yêu cầu tra soát. Với chuyển khoản khác ngân hàng, ngân hàng của bạn sẽ gửi yêu cầu tra soát tới ngân hàng nhận.\n2. **Nếu đã đưa OTP, mật khẩu hoặc cài ứng dụng lạ:** khóa thẻ, khóa ứng dụng ngân hàng, đổi mật khẩu email và mạng xã hội, gỡ ứng dụng lạ, bật xác thực hai lớp.\n3. **Ngừng liên lạc với kẻ gian.** Đừng chuyển thêm khoản nào để \"rút tiền về\" hay \"mở khóa hoa hồng\".\n\n## Phút 10–30: giữ bằng chứng\n\n- Chụp màn hình tin tuyển dụng, trang cá nhân hoặc nhóm đăng tin, toàn bộ tin nhắn.\n- Lưu biên lai chuyển khoản, số tài khoản nhận, tên chủ tài khoản.\n- Ghi lại số điện thoại, đường link, thời điểm từng giao dịch.\n\nĐừng xóa cuộc trò chuyện kể cả khi kẻ gian đã chặn bạn. Ngân hàng thường cần yêu cầu từ cơ quan công an mới cung cấp thông tin hoặc phong tỏa lâu dài tài khoản nhận, nên bằng chứng đầy đủ giúp việc này nhanh hơn.\n\n## Trong ngày: trình báo\n\n- **Trình báo công an** nơi gần nhất, mang theo bằng chứng và giấy tờ tùy thân. Khai đúng sự thật.\n- **Báo cho người thân, bạn bè** nếu kẻ gian có thể dùng tài khoản mạng xã hội của bạn để hỏi vay tiền.\n- **Báo cáo bài đăng** trên nền tảng nơi bạn thấy tin, để người khác không gặp.\n\n## Cẩn thận \"lừa đảo lần hai\"\n\nSau khi mất tiền, nhiều người nhận được tin nhắn từ \"dịch vụ lấy lại tiền\", \"luật sư\", thậm chí người tự xưng công an hứa thu hồi tiền nếu đóng phí. Đây thường là lừa đảo lần hai. Cơ quan công an không thu phí để xử lý tố giác, và không làm việc qua Zalo cá nhân.\n\n## Có lấy lại được tiền không\n\nKhông có câu trả lời chắc chắn. Khả năng phụ thuộc vào việc bạn phát hiện sớm hay muộn và tiền đã bị rút khỏi tài khoản nhận hay chưa. Vì vậy mấy phút đầu là quan trọng nhất.\n\n## Lần sau, nhận ra sớm hơn\n\nPhần lớn các vụ có chung vài dấu hiệu: đòi tiền trước, lương cao bất thường, chỉ nhắn qua Zalo, xin OTP. Xem đủ trong bài [8 dấu hiệu tin tuyển dụng lừa đảo](/blog/dau-hieu-tin-tuyen-dung-lua-dao/), và nhớ rằng [đòi đặt cọc khi xin việc là trái luật](/blog/dat-coc-khi-xin-viec-giu-bang-goc/).\n\n## Nguồn tham khảo\n\n- [Luật Minh Khuê: Bị lừa đảo qua mạng cần làm gì?](https://luatminhkhue.vn/bi-lua-dao-qua-mang-can-lam-gi.aspx)\n- [Thư Viện Pháp Luật: Cách xử lý khi bị lừa chuyển tiền qua mạng](https://thuvienphapluat.vn/chinh-sach-phap-luat-moi/vn/chong-lua-dao/74103/cach-xu-ly-khi-bi-lua-chuyen-tien-qua-mang)\n- [Báo Văn hóa: Nghi vừa bị lừa qua tin nhắn, 30 phút đầu cần làm gì để giữ tiền](https://baovanhoa.vn/nghi-vua-bi-lua-qua-tin-nhan-30-phut-dau-can-lam-gi-de-giu-tien.html)\n- [CafeF: Cảnh giác với \"lừa đảo lần hai\" sau khi mất tiền](https://cafef.vn/canh-giac-voi-lua-dao-lan-hai-sau-khi-mat-tien-188260831155826124.chn)",
+      "faq": [
+        {
+          "q": "Bị lừa chuyển khoản thì gọi ai trước?",
+          "a": "Gọi ngay tổng đài ngân hàng của tài khoản đã chuyển để yêu cầu tra soát, sau đó lưu bằng chứng và trình báo công an."
+        },
+        {
+          "q": "Bị lừa chuyển khoản có lấy lại được tiền không?",
+          "a": "Có thể, nhưng không chắc chắn. Khả năng phụ thuộc vào việc báo sớm hay muộn và tiền đã bị rút khỏi tài khoản nhận hay chưa."
+        },
+        {
+          "q": "Có nên thuê dịch vụ lấy lại tiền bị lừa không?",
+          "a": "Không nên. Các dịch vụ hứa lấy lại tiền nếu đóng phí thường là lừa đảo lần hai. Hãy làm việc trực tiếp với ngân hàng và cơ quan công an."
+        }
+      ],
+      "author": "Đội GoDart",
+      "date": "2026-11-30",
+      "updated": "",
+      "cover": "",
+      "cover_alt": "",
+      "seo_title": "",
+      "nhap": false,
+      "noindex": false
+    },
+    {
+      "id": "a6",
+      "slug": "cach-viet-cv-cho-sinh-vien-moi-ra-truong",
+      "keyword": "CV cho sinh viên mới ra trường",
+      "tags": [
+        "Tìm việc",
+        "CV"
+      ],
+      "title": "Cách viết CV cho sinh viên mới ra trường chưa có kinh nghiệm",
+      "summary": "CV cho sinh viên mới ra trường: một trang, mục tiêu ngắn, dự án và hoạt động thay cho kinh nghiệm, kỹ năng có bằng chứng. Kèm cấu trúc mẫu và lỗi hay gặp.",
+      "body": "CV cho sinh viên mới ra trường nên gói trong một trang, theo thứ tự: thông tin liên hệ, mục tiêu 2 câu, học vấn, dự án và hoạt động, kỹ năng có bằng chứng, rồi chứng chỉ. Khi chưa có kinh nghiệm đi làm, dự án môn học, thực tập, câu lạc bộ, việc làm thêm chính là kinh nghiệm của bạn, miễn là bạn viết ra kết quả cụ thể.\n\n## Cấu trúc một trang\n\n1. **Thông tin liên hệ:** họ tên, số điện thoại, email nghiêm túc, link LinkedIn hoặc portfolio nếu có. Không cần ngày sinh, quê quán, tình trạng hôn nhân.\n2. **Mục tiêu nghề nghiệp:** 2 câu, nói vị trí bạn muốn và bạn mang được gì. Ví dụ: \"Sinh viên Marketing mới tốt nghiệp, đã chạy quảng cáo cho 2 dự án câu lạc bộ. Muốn làm Content Marketing ở mảng bán lẻ.\"\n3. **Học vấn:** trường, ngành, năm tốt nghiệp. Chỉ ghi điểm trung bình nếu từ khá trở lên.\n4. **Dự án và hoạt động:** phần quan trọng nhất (xem bên dưới).\n5. **Kỹ năng:** công cụ, phần mềm, ngoại ngữ kèm mức độ.\n6. **Chứng chỉ, giải thưởng:** chỉ những cái liên quan.\n\n## Viết dự án sao cho ra kinh nghiệm\n\nMỗi dự án viết 2–3 dòng theo công thức **việc bạn làm + cách làm + kết quả có số**:\n\n- Chưa tốt: \"Tham gia câu lạc bộ truyền thông.\"\n- Tốt hơn: \"Phụ trách fanpage câu lạc bộ trong 6 tháng, lên lịch 3 bài mỗi tuần, lượt theo dõi tăng từ 1.200 lên 3.000.\"\n\nKhông có số liệu chính xác thì đừng bịa. Bạn có thể nói quy mô: số người trong nhóm, số sự kiện tổ chức, số khách phục vụ mỗi ca khi làm thêm.\n\n## Kỹ năng phải có bằng chứng\n\n\"Giao tiếp tốt, chịu được áp lực\" ai cũng ghi nên nhà tuyển dụng thường bỏ qua. Thay bằng kỹ năng đo được: \"Excel: hàm VLOOKUP, PivotTable, đã làm báo cáo doanh thu cho đồ án\". Mỗi kỹ năng nên gắn với một dự án ở trên.\n\n## Sửa CV theo từng tin\n\nĐọc tin tuyển dụng, gạch chân các từ khóa về kỹ năng và công cụ. Đưa những từ đúng như vậy vào CV nếu bạn thật sự có. Nhiều công ty lọc hồ sơ bằng phần mềm theo từ khóa trước khi người đọc.\n\n## Lỗi hay gặp\n\n- CV hai, ba trang với người chưa đi làm.\n- Ảnh selfie, ảnh có filter.\n- Lỗi chính tả, tên file kiểu \"CV_final_final2.pdf\". Đặt tên rõ: \"NguyenVanA_Marketing_CV.pdf\".\n- Gửi file Word bị lệch định dạng. Xuất ra PDF.\n- Ghi kỹ năng không có thật. Phỏng vấn sẽ lộ.\n\n## Mẫu khung CV một trang\n\n**NGUYỄN VĂN A** · 09xx xxx xxx · a.nguyen@email.com · linkedin.com/in/...\n\n**Mục tiêu:** 2 câu về vị trí muốn ứng tuyển và điều bạn mang lại.\n\n**Học vấn:** Trường, ngành, năm tốt nghiệp, điểm nếu từ khá.\n\n**Dự án và hoạt động:** 2–4 mục, mỗi mục 2–3 dòng có kết quả cụ thể.\n\n**Kỹ năng:** công cụ, phần mềm, ngoại ngữ kèm mức độ.\n\n**Chứng chỉ:** chỉ cái liên quan tới vị trí.\n\n## Sau khi gửi CV\n\nChuẩn bị trước cho vòng phỏng vấn với các [câu hỏi phỏng vấn hay gặp cho người mới ra trường](/blog/cau-hoi-phong-van-cho-nguoi-moi-ra-truong/). Và đừng gửi CV cùng ảnh CCCD hai mặt cho nơi bạn chưa xác minh, vì đó là một trong [các dấu hiệu tin tuyển dụng lừa đảo](/blog/dau-hieu-tin-tuyen-dung-lua-dao/).\n\nVới GoDart, bạn tải CV một lần và quẹt phải để ứng tuyển những việc hợp. Đơn chỉ gửi vào tin đã xác minh. [Đăng ký trải nghiệm sớm](/#waitlist).",
+      "faq": [
+        {
+          "q": "CV sinh viên mới ra trường nên dài mấy trang?",
+          "a": "Một trang. Người chưa có kinh nghiệm đi làm hiếm khi cần nhiều hơn, và nhà tuyển dụng thường đọc lướt rất nhanh."
+        },
+        {
+          "q": "Chưa có kinh nghiệm thì ghi gì vào CV?",
+          "a": "Ghi dự án môn học, thực tập, hoạt động câu lạc bộ, việc làm thêm. Mỗi mục nêu việc bạn làm và kết quả cụ thể."
+        },
+        {
+          "q": "Có nên ghi điểm trung bình vào CV không?",
+          "a": "Ghi nếu từ khá trở lên hoặc tin tuyển dụng yêu cầu. Nếu thấp, bỏ qua và dành chỗ cho dự án."
+        }
+      ],
+      "author": "Đội GoDart",
+      "date": "2026-11-30",
+      "updated": "",
+      "cover": "",
+      "cover_alt": "",
+      "seo_title": "",
+      "nhap": false,
+      "noindex": false
+    },
+    {
+      "id": "a7",
+      "slug": "cach-hoi-luong-khi-phong-van",
+      "keyword": "cách hỏi lương khi phỏng vấn",
+      "tags": [
+        "Lương",
+        "Phỏng vấn"
+      ],
+      "title": "Cách hỏi lương khi phỏng vấn không ngại: mẫu câu",
+      "summary": "Cách hỏi lương khi phỏng vấn cho người mới đi làm: lúc nào nên hỏi, chuẩn bị con số ra sao, và mẫu câu lịch sự dùng được ngay.",
+      "body": "Cách hỏi lương khi phỏng vấn đơn giản nhất là hỏi thẳng nhưng lịch sự. Bạn hoàn toàn nên hỏi lương, tốt nhất là ở cuối vòng phỏng vấn đầu hoặc khi nhà tuyển dụng hỏi mức mong muốn. Hỏi thẳng nhưng lịch sự, ví dụ: \"Anh chị có thể chia sẻ khoảng lương cho vị trí này không ạ?\". Trước đó, hãy tự xác định một khoảng lương dựa trên các tin cùng vị trí để trả lời có căn cứ.\n\n## \"Lương thỏa thuận\" nghĩa là gì\n\nNghĩa là tin tuyển dụng chưa công bố con số. Có khi công ty muốn linh hoạt theo năng lực, có khi họ muốn trả thấp nếu bạn không hỏi. Đừng đi hết ba vòng phỏng vấn rồi mới biết mức lương thấp hơn mình cần.\n\n## Chuẩn bị con số trước\n\n1. Tìm 5–10 tin cùng vị trí, cùng khu vực có ghi lương. Ghi lại khoảng thấp nhất và cao nhất.\n2. Tự tính mức tối thiểu bạn cần cho chi phí sống.\n3. Đặt khoảng mong muốn, đầu thấp là mức bạn chấp nhận được.\n4. Nhớ rằng [lương thử việc](/blog/luong-thu-viec-va-thoi-gian-thu-viec/) có thể chỉ từ 85% lương chính thức, và người lao động [đóng 10,5% bảo hiểm](/blog/nguoi-moi-di-lam-dong-bao-hiem-bao-nhieu/) trên mức lương đóng bảo hiểm. Hỏi rõ con số là lương gộp (gross) hay thực nhận (net).\n\n## Mẫu câu\n\n**Khi muốn hỏi trước:**\n- \"Để em chuẩn bị tốt hơn, anh chị có thể chia sẻ khoảng lương dự kiến cho vị trí này không ạ?\"\n\n**Khi được hỏi mức mong muốn:**\n- \"Dựa trên các vị trí tương tự em tìm hiểu, em mong muốn khoảng 10 đến 12 triệu. Em cũng muốn hiểu thêm về lộ trình và phúc lợi để cân nhắc tổng thể.\"\n\n**Khi họ đưa số thấp hơn mong muốn:**\n- \"Em cảm ơn anh chị. Mức này hơi thấp so với kỳ vọng của em. Sau thử việc có đánh giá để điều chỉnh không ạ, và tiêu chí là gì?\"\n\n**Hỏi rõ các khoản:**\n- \"Mức này là lương gross hay net ạ? Có phụ cấp, thưởng, đóng bảo hiểm trên mức nào ạ?\"\n\n## Gross và net khác nhau thế nào\n\n**Lương gross** là tổng lương trước khi trừ bảo hiểm và thuế thu nhập cá nhân. **Lương net** là số bạn thực nhận về tài khoản. Cùng là \"10 triệu\", lương gross 10 triệu sẽ nhận về ít hơn lương net 10 triệu khoảng hơn một triệu đồng sau khi trừ các khoản bảo hiểm phía người lao động. Vì vậy hai lời mời cùng con số có thể chênh nhau đáng kể.\n\n## Khi nào nên dừng thương lượng\n\nNếu mức đề nghị thấp hơn mức tối thiểu bạn cần và công ty không có lộ trình điều chỉnh rõ ràng, bạn có quyền từ chối lịch sự: \"Em cảm ơn anh chị đã dành thời gian. Mức này chưa phù hợp với em lúc này, mong có dịp hợp tác ở vị trí khác.\" Từ chối tử tế không làm bạn mất điểm, và giữ được quan hệ cho lần sau.\n\n## Những điều nên tránh\n\n- Đưa một con số duy nhất quá sớm khi chưa biết phạm vi công việc.\n- Nói dối về mức lương cũ.\n- Chấp nhận ngay khi chưa hỏi gross hay net.\n- Đồng ý những khoản phải nộp tiền để \"được nhận\". Đó là [dấu hiệu lừa đảo](/blog/dau-hieu-tin-tuyen-dung-lua-dao/), không phải thương lượng.\n\n## Ở GoDart, lương nằm sẵn trên thẻ\n\nGoDart đặt mức lương lên thẻ việc trước khi bạn quẹt, để bạn khỏi đoán. Đó là lý do nhiều người trẻ ghét \"lương thỏa thuận\". [Xem cách GoDart hoạt động](/#how).",
+      "faq": [
+        {
+          "q": "Có nên hỏi lương ở vòng phỏng vấn đầu không?",
+          "a": "Có thể hỏi ở cuối vòng đầu, lịch sự và ngắn gọn. Biết sớm giúp cả hai bên không mất thời gian nếu mức lương không phù hợp."
+        },
+        {
+          "q": "Lương thỏa thuận là gì?",
+          "a": "Là tin tuyển dụng chưa công bố mức lương cụ thể, hai bên sẽ thương lượng khi phỏng vấn dựa trên năng lực và kinh nghiệm."
+        },
+        {
+          "q": "Nên trả lời mức lương mong muốn thế nào?",
+          "a": "Đưa một khoảng có căn cứ từ các tin cùng vị trí, kèm ý muốn trao đổi thêm về phúc lợi và lộ trình. Hỏi rõ con số là gross hay net."
+        }
+      ],
+      "author": "Đội GoDart",
+      "date": "2026-11-30",
+      "updated": "",
+      "cover": "",
+      "cover_alt": "",
+      "seo_title": "",
+      "nhap": false,
+      "noindex": false
+    },
+    {
+      "id": "a8",
+      "slug": "nguoi-moi-di-lam-dong-bao-hiem-bao-nhieu",
+      "keyword": "đóng bảo hiểm bao nhiêu",
+      "tags": [
+        "Quyền lợi",
+        "Lương"
+      ],
+      "title": "Người mới đi làm đóng bảo hiểm bao nhiêu phần trăm lương?",
+      "summary": "Người mới đi làm đóng bảo hiểm bao nhiêu? Tổng 10,5% lương đóng bảo hiểm: 8% bảo hiểm xã hội, 1,5% y tế, 1% thất nghiệp. Cách tính kèm ví dụ.",
+      "body": "Người mới đi làm đóng bảo hiểm bao nhiêu? Người lao động làm việc theo hợp đồng thuộc diện bắt buộc đóng tổng cộng 10,5% tiền lương làm căn cứ đóng bảo hiểm: 8% vào quỹ hưu trí và tử tuất (bảo hiểm xã hội), 1,5% bảo hiểm y tế và 1% bảo hiểm thất nghiệp. Công ty trừ khoản này từ lương hằng tháng và đóng thêm phần của công ty.\n\n## Bảng tỷ lệ phía người lao động\n\n| Khoản | Tỷ lệ |\n|---|---|\n| Bảo hiểm xã hội (hưu trí, tử tuất) | 8% |\n| Bảo hiểm y tế | 1,5% |\n| Bảo hiểm thất nghiệp | 1% |\n| **Tổng** | **10,5%** |\n\nCăn cứ tỷ lệ 8% là Điều 33 Luật Bảo hiểm xã hội 2024. Công ty còn đóng phần riêng của họ, cao hơn phần của bạn.\n\n## Ví dụ cách tính\n\nBạn có mức lương đóng bảo hiểm 10 triệu đồng một tháng:\n\n- Bảo hiểm xã hội: 10.000.000 × 8% = 800.000 đồng\n- Bảo hiểm y tế: 10.000.000 × 1,5% = 150.000 đồng\n- Bảo hiểm thất nghiệp: 10.000.000 × 1% = 100.000 đồng\n- Tổng bị trừ: 1.050.000 đồng\n\nNếu lương thỏa thuận 10 triệu là gross, số thực nhận trước thuế thu nhập cá nhân khoảng 8.950.000 đồng. Đây là lý do khi [hỏi lương](/blog/cach-hoi-luong-khi-phong-van/), bạn nên hỏi rõ gross hay net.\n\n## Lương đóng bảo hiểm là lương nào\n\nLà mức lương và một số phụ cấp ghi trong hợp đồng, không thấp hơn [lương tối thiểu vùng](/blog/luong-toi-thieu-vung-2026/) và có mức trần bằng 20 lần mức lương cơ sở. Một số công ty ghi lương đóng bảo hiểm thấp hơn lương thật để đóng ít hơn. Việc này làm giảm quyền lợi của bạn khi ốm đau, thai sản, thất nghiệp và nghỉ hưu.\n\n## Đóng bảo hiểm để được gì\n\n- **Bảo hiểm y tế:** được chi trả khi khám chữa bệnh đúng tuyến.\n- **Bảo hiểm thất nghiệp:** được hỗ trợ khi mất việc nếu đủ điều kiện.\n- **Bảo hiểm xã hội:** ốm đau, thai sản, tai nạn lao động, hưu trí.\n\n## Thử việc có đóng bảo hiểm không\n\nPhụ thuộc hình thức. Nếu thử việc nằm trong hợp đồng lao động, việc đóng bảo hiểm áp dụng theo hợp đồng. Nếu chỉ ký hợp đồng thử việc riêng, quy định khác nhau tùy trường hợp. Hỏi rõ công ty trước khi nhận việc, cùng với [lương thử việc](/blog/luong-thu-viec-va-thoi-gian-thu-viec/).\n\n## Nghỉ việc thì tiền bảo hiểm đã đóng ra sao\n\nThời gian đóng bảo hiểm xã hội được cộng dồn qua các công ty, nên chuyển việc không làm mất quá trình đã đóng. Khi nghỉ việc, công ty có trách nhiệm chốt sổ và trả lại sổ bảo hiểm xã hội cho bạn. Nếu thất nghiệp và đủ điều kiện, bạn có thể làm hồ sơ hưởng trợ cấp thất nghiệp tại trung tâm dịch vụ việc làm.\n\n## Kiểm tra mình đã được đóng chưa\n\nCài ứng dụng VssID của Bảo hiểm xã hội Việt Nam để xem quá trình đóng. Nếu công ty trừ lương mà không đóng, bạn có quyền yêu cầu và khiếu nại.\n\n## Nguồn tham khảo\n\n- [LuatVietnam: Tỷ lệ đóng BHXH năm 2026 của doanh nghiệp và người lao động](https://luatvietnam.vn/bao-hiem/ty-le-dong-bhxh-cua-doanh-nghiep-va-nguoi-lao-dong-563-100379-article.html)\n- [LuatVietnam: Từ 2026, mức đóng BHXH, BHYT, BHTN được tính như thế nào?](https://luatvietnam.vn/bao-hiem/tu-2026-muc-dong-bhxh-bhyt-bhtn-cua-nld-va-nsdld-duoc-tinh-nhu-the-nao-563-106906-article.html)\n- [Thư Viện Pháp Luật: Năm 2026 thử việc có đóng BHXH không?](https://thuvienphapluat.vn/lao-dong-tien-luong/nam-2026-thu-viec-co-dong-bhxh-khong-61515.html)\n\nBài này là thông tin chung, không thay cho tư vấn của cơ quan bảo hiểm xã hội cho trường hợp cụ thể.",
+      "faq": [
+        {
+          "q": "Người lao động đóng bảo hiểm bao nhiêu phần trăm?",
+          "a": "Tổng 10,5% lương đóng bảo hiểm: 8% bảo hiểm xã hội, 1,5% bảo hiểm y tế và 1% bảo hiểm thất nghiệp."
+        },
+        {
+          "q": "Lương 10 triệu đóng bảo hiểm bao nhiêu?",
+          "a": "Nếu lương đóng bảo hiểm là 10 triệu đồng, phần người lao động đóng là 1.050.000 đồng mỗi tháng."
+        },
+        {
+          "q": "Làm sao kiểm tra công ty có đóng bảo hiểm cho mình?",
+          "a": "Dùng ứng dụng VssID của Bảo hiểm xã hội Việt Nam để xem quá trình đóng của bạn."
+        }
+      ],
+      "author": "Đội GoDart",
+      "date": "2026-11-30",
+      "updated": "",
+      "cover": "",
+      "cover_alt": "",
+      "seo_title": "",
+      "nhap": false,
+      "noindex": false
+    },
+    {
+      "id": "a9",
+      "slug": "cau-hoi-phong-van-cho-nguoi-moi-ra-truong",
+      "keyword": "câu hỏi phỏng vấn cho người mới ra trường",
+      "tags": [
+        "Phỏng vấn",
+        "Tìm việc"
+      ],
+      "title": "10 câu hỏi phỏng vấn cho người mới ra trường và cách trả lời",
+      "summary": "10 câu hỏi phỏng vấn cho người mới ra trường hay gặp nhất, từ \"giới thiệu bản thân\" tới \"bạn có câu hỏi gì không\", kèm cách trả lời và lỗi cần tránh.",
+      "body": "Các câu hỏi phỏng vấn cho người mới ra trường thường xoay quanh bản thân, lý do chọn công ty, dự án đã làm, điểm mạnh yếu, cách xử lý khó khăn và mức lương mong muốn. Cách trả lời tốt nhất là ngắn, có ví dụ cụ thể từ việc học, thực tập hay làm thêm, và nối về vị trí đang ứng tuyển.\n\n## 10 câu hay gặp\n\n**1. Bạn giới thiệu về bản thân đi.**\nNói trong 60 giây: bạn học gì, đã làm gì liên quan, vì sao ứng tuyển vị trí này. Đừng kể từ hồi tiểu học.\n\n**2. Vì sao bạn muốn làm ở công ty mình?**\nNhắc một điều cụ thể bạn tìm hiểu được: sản phẩm, khách hàng, một chiến dịch. Câu chung chung kiểu \"công ty lớn, môi trường chuyên nghiệp\" không ghi điểm.\n\n**3. Kể về một dự án bạn tự hào.**\nDùng cách kể **tình huống, nhiệm vụ, hành động, kết quả**. Nhấn vào phần bạn làm, không phải cả nhóm làm.\n\n**4. Điểm mạnh của bạn là gì?**\nChọn 1–2 điểm khớp với tin tuyển dụng và có ví dụ đi kèm.\n\n**5. Điểm yếu của bạn là gì?**\nChọn điểm yếu thật nhưng không chí mạng với vị trí, kèm việc bạn đang làm để cải thiện.\n\n**6. Kể lần bạn gặp khó khăn hoặc bất đồng trong nhóm.**\nKể cách bạn xử lý, không đổ lỗi cho người khác.\n\n**7. Bạn thấy mình thế nào sau 2–3 năm?**\nNói hướng phát triển trong nghề, gắn với vị trí này. Không cần kế hoạch quá cụ thể.\n\n**8. Vì sao chúng tôi nên chọn bạn?**\nTóm lại 2–3 điểm khớp nhất giữa bạn và yêu cầu công việc.\n\n**9. Mức lương mong muốn của bạn?**\nĐưa khoảng có căn cứ. Xem mẫu câu trong bài [cách hỏi lương khi phỏng vấn](/blog/cach-hoi-luong-khi-phong-van/).\n\n**10. Bạn có câu hỏi gì cho chúng tôi không?**\nLuôn có ít nhất hai câu. Ví dụ: \"Một ngày làm việc của vị trí này thế nào?\", \"Người làm tốt vị trí này sau 3 tháng sẽ đạt được gì?\".\n\n## Câu hỏi bạn nên hỏi lại nhà tuyển dụng\n\n- [Thời gian thử việc](/blog/luong-thu-viec-va-thoi-gian-thu-viec/) bao lâu, lương thử việc bao nhiêu?\n- Ai sẽ hướng dẫn mình trong thời gian đầu?\n- Hợp đồng ký loại gì, đóng bảo hiểm trên mức nào?\n\n## Chuẩn bị trước buổi phỏng vấn\n\n- Đọc lại tin tuyển dụng và CV của chính mình. Bài [cách viết CV cho sinh viên mới ra trường](/blog/cach-viet-cv-cho-sinh-vien-moi-ra-truong/) có cách viết dự án dễ kể lại.\n- Tra công ty: sản phẩm, tin tức gần đây.\n- Chuẩn bị 3 câu chuyện cụ thể dùng được cho nhiều câu hỏi.\n- Với phỏng vấn online: kiểm tra mạng, micro, nền phía sau.\n\n## Lỗi hay gặp khi trả lời\n\n- Trả lời quá dài, lan man. Mỗi câu nên trong 1–2 phút.\n- Học thuộc lòng câu trả lời mẫu trên mạng. Người phỏng vấn nghe nhiều và nhận ra ngay.\n- Nói xấu trường cũ, sếp cũ, nhóm cũ.\n- Không biết gì về công ty dù đã ứng tuyển.\n- Không có câu hỏi nào ở cuối buổi.\n- Đến muộn mà không báo trước. Nếu có việc gấp, nhắn cho người hẹn càng sớm càng tốt.\n\n## Dấu hiệu buổi \"phỏng vấn\" không bình thường\n\nPhỏng vấn chỉ qua chat, nhận ngay không hỏi gì, rồi yêu cầu nộp phí hoặc gửi OTP: đó là [dấu hiệu tin tuyển dụng lừa đảo](/blog/dau-hieu-tin-tuyen-dung-lua-dao/), không phải quy trình tuyển dụng.",
+      "faq": [
+        {
+          "q": "Phỏng vấn giới thiệu bản thân nói gì?",
+          "a": "Nói trong khoảng 60 giây: bạn học gì, đã làm gì liên quan đến vị trí, và vì sao bạn ứng tuyển. Dùng ví dụ cụ thể."
+        },
+        {
+          "q": "Trả lời câu hỏi điểm yếu thế nào?",
+          "a": "Chọn một điểm yếu có thật nhưng không ảnh hưởng nặng tới vị trí, và nói bạn đang làm gì để cải thiện nó."
+        },
+        {
+          "q": "Cuối buổi phỏng vấn nên hỏi gì?",
+          "a": "Hỏi về một ngày làm việc của vị trí, kỳ vọng sau 3 tháng, người hướng dẫn, thời gian thử việc và loại hợp đồng."
+        }
+      ],
+      "author": "Đội GoDart",
+      "date": "2026-11-30",
+      "updated": "",
+      "cover": "",
+      "cover_alt": "",
+      "seo_title": "",
+      "nhap": false,
+      "noindex": false
+    },
+    {
       "id": "mau1",
       "title": "Bài mẫu: cách viết một bài trên blog GoDart",
       "slug": "bai-mau-cach-viet-bai",
@@ -367,7 +672,9 @@
       "seo_title": "",
       "nhap": true,
       "noindex": false,
-      "body": "Đoạn đầu nên trả lời ngay điều người đọc tìm. Nhắc từ khoá chính một lần ở đây.\n\n## Tiêu đề nhỏ bắt đầu bằng hai dấu #\n\nMỗi đoạn cách nhau một dòng trống. Chữ **đậm** bọc trong hai dấu sao.\n\n- Gạch đầu dòng bắt đầu bằng dấu gạch ngang\n- Mỗi dòng một ý\n\n1. Danh sách có số thì bắt đầu bằng 1.\n2. Rồi 2.\n\n> Câu trích dẫn bắt đầu bằng dấu >\n\nLink viết thế này: [đăng ký trải nghiệm sớm](/#waitlist). Link ra ngoài phải bắt đầu bằng https://.\n\n### Tiêu đề nhỏ hơn dùng ba dấu #\n\nXong bài thì tắt Bản nháp rồi bấm Đăng lên trang."
+      "body": "Đoạn đầu nên trả lời ngay điều người đọc tìm. Nhắc từ khoá chính một lần ở đây.\n\n## Tiêu đề nhỏ bắt đầu bằng hai dấu #\n\nMỗi đoạn cách nhau một dòng trống. Chữ **đậm** bọc trong hai dấu sao.\n\n- Gạch đầu dòng bắt đầu bằng dấu gạch ngang\n- Mỗi dòng một ý\n\n1. Danh sách có số thì bắt đầu bằng 1.\n2. Rồi 2.\n\n> Câu trích dẫn bắt đầu bằng dấu >\n\nLink viết thế này: [đăng ký trải nghiệm sớm](/#waitlist). Link ra ngoài phải bắt đầu bằng https://.\n\n### Tiêu đề nhỏ hơn dùng ba dấu #\n\nXong bài thì tắt Bản nháp rồi bấm Đăng lên trang.",
+      "faq": [],
+      "updated": ""
     }
   ]
 }
