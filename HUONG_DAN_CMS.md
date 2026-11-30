@@ -1,7 +1,7 @@
 # Hướng dẫn CMS — sửa nội dung không cần code
 
 > Kết quả sau khi setup: các bạn non-code mở **godart.vn/admin**, đăng nhập bằng email,
-> sửa chữ qua form, bấm **Publish** → ~1 phút sau web tự cập nhật. Thiết kế không thể bị phá
+> bấm vào chữ để sửa, bấm **Đăng lên trang** → ~1 phút sau web tự cập nhật. Thiết kế không thể bị phá
 > vì layout nằm trong template, người sửa chỉ chạm được vào phần chữ.
 
 ## Trang này vận hành thế nào (đọc 1 phút)
@@ -45,7 +45,7 @@ Khi ai đó bấm Publish trên /admin: CMS ghi thay đổi vào `content/site.j
 1. Đăng ký tại **https://decapbridge.com** (Free forever: 3 site, 10 người sửa).
 2. Tạo **Site** mới → nối với repo GitHub `godart-landing` theo hướng dẫn của họ.
 3. DecapBridge sinh sẵn một khối cấu hình `backend:` → copy **đè lên khối backend placeholder**
-   trong file `admin/config.yml` (khối có ghi chú ⚠️ ở đầu file) → commit & push (hoặc nhờ Tân).
+   trong file `lib/decap.js` (khối có ghi chú ⚠️ ở đầu file) → commit & push (hoặc nhờ Tân).
 4. Trong DecapBridge, bấm **Invite** và nhập email từng người cần quyền sửa nội dung.
    Họ nhận email mời → đặt mật khẩu → xong.
 
@@ -59,34 +59,47 @@ Khi ai đó bấm Publish trên /admin: CMS ghi thay đổi vào `content/site.j
 
 ## Dành cho người sửa nội dung (gửi các bạn non-code)
 
-1. Vào **godart.vn/admin**, đăng nhập bằng email được mời.
-2. Bấm **"Trang chủ (godart.vn)" → "Toàn bộ nội dung trang"**.
-3. Nội dung chia theo từng mục: Hero → Thẻ demo → 3 cam kết → Nỗi khổ → Ba bước → An toàn → Theo dõi đơn →
-   So sánh → Nhà tuyển dụng → Trích dẫn (mặc định tắt) → FAQ → Waitlist → Footer.
-4. Sửa xong bấm **Publish** (nút trên cùng). Chờ ~1 phút là web cập nhật — không cần làm gì thêm.
-5. Quy ước:
-   - Không cần lo vỡ giao diện — bạn chỉ sửa được chữ, không đụng được vào thiết kế.
-   - Thẻ việc demo: giữ 3–6 thẻ; thẻ số 1 là thẻ hiện trên cùng của deck.
-   - Mục "Trích dẫn người dùng": mặc định TẮT. Chỉ bật "Hiển thị" khi có trích dẫn thật đã xin phép.
-   - Link mạng xã hội ở Footer: để trống thì tự ẩn, điền link https:// thì tự hiện.
-   - Thẻ demo: giữ một thẻ "chưa xác minh" để người xem thấy GoDart giữ đơn lại.
-   - Viết đúng brand voice: xưng "mình", gọi "bạn", câu ngắn, không hứa "đảm bảo có việc".
+1. Vào **godart.vn/admin**, bấm Đăng nhập, dùng email được mời. Muốn ngó trước thì bấm "Xem thử, không cần đăng nhập".
+2. Vào **Sửa trang**, bấm thẳng vào chữ ở khung xem trước (hoặc gõ vào ô Tìm chữ trên trang), ô sửa tự mở ra. Gõ tới đâu trang xem trước đổi tới đó.
+3. Bấm **Đăng lên trang**, xem lại danh sách cũ/mới, bấm **Đăng**. Khoảng 1 phút sau godart.vn đổi, Studio tự báo.
+
+| Muốn làm gì | Làm thế nào |
+|---|---|
+| Ẩn/hiện một mục | Mở mục, gạt nút Hiện trên trang |
+| Thêm, xoá, nhân bản, đổi chỗ thẻ | Nút Thêm ở cuối danh sách; mở thẻ để nhân bản, xoá; kéo chấm hoặc bấm Sắp xếp để đổi chỗ |
+| Lỡ tay, chưa đăng | Mũi tên Hoàn tác, hoặc Ctrl + Z |
+| Lỡ tay, đã đăng | Lịch sử → Xem → Khôi phục vào bản nháp → đăng lại |
+| Thông báo ngắn trên đầu trang | Sửa trang → Thanh thông báo, có hẹn ngày tự ẩn |
+| Đổi ảnh khi gửi link Zalo, Facebook | Cài đặt → Google và ảnh chia sẻ |
+
+- Bản nháp tự lưu trên máy đang dùng, tắt máy mở lại vẫn còn. Chỉ nên mở Studio ở một tab.
+- Nội dung sai (trống, quá dài, link hỏng, lương ngược) bị chặn ngay trong Studio, không lên được trang.
+- Hai người cùng sửa: khác chỗ thì tự gộp, trùng chỗ thì Studio hỏi giữ bản nào.
+- Câu xin phép trong form (ô tick bắt buộc) không sửa trong Studio vì liên quan pháp lý.
 
 ## Dành cho dev (Tân)
 
-- Sửa thiết kế/layout: sửa `template.html` (token `{{...}}` là chỗ nội dung được ráp vào).
-- Thêm field mới cho CMS: thêm vào `content/site.json` + khai field trong `admin/config.yml`
-  + đặt token trong `template.html`. `build.js` tự flatten JSON thành token `{{a.b.c}}`.
-- Các danh sách (jobs, steps, safety items, quotes, faq) được `build.js` render bằng vòng lặp —
-  markup mẫu nằm ngay trong `build.js`.
-- Build fail (Netlify báo đỏ) khi có token thiếu nội dung — lỗi in rõ tên token.
-- Dev local: `node build.js` rồi mở `dist/index.html` (hoặc chạy server tĩnh trỏ vào `dist/`).
+```
+lib/schema.js   bản đồ các ô sửa + luật kiểm lỗi (Studio, build và CMS dự phòng dùng chung)
+lib/render.js   ráp nội dung vào khung (Netlify và khung xem trước dùng chung)
+lib/decap.js    tự sinh cấu hình CMS dự phòng
+admin/          GoDart Studio (không thư viện ngoài)
+admin-du-phong/ Decap CMS cũ, dùng khi Studio trục trặc
+static/xem-truoc.html  khung xem trước, chạy trong hộp cát
+```
+
+- Thêm ô mới: khai trong `lib/schema.js`, thêm vào `content/site.json`, đặt token trong `template.html`.
+- Studio đăng nhập bằng DecapBridge (PKCE), ghi qua git-gateway: blobs → trees → commits → refs (không force). Phiên chỉ nằm trong sessionStorage của tab.
+- Mục có thể ẩn được bọc bằng `<!--s:ten-->…<!--/s:ten-->` trong template.
+- `version.json` chứa mã băm của nội dung; Studio đọc nó để biết bản mới đã lên.
+- Header bảo vệ `/admin` (CSP) nằm trong `netlify.toml`. Đổi URL Apps Script hay máy chủ đăng nhập thì sửa cả ở đó.
+- Build lỗi thì Netlify giữ bản cũ; lỗi ghi rõ tên ô.
 
 ## Sự cố thường gặp
 
 | Hiện tượng | Xử lý |
 |---|---|
-| /admin hiện "Error loading the CMS configuration" | File `admin/config.yml` sai cú pháp YAML (thụt dòng). Xem lại thay đổi gần nhất. |
-| Đăng nhập /admin báo sai — dù đúng mật khẩu | Khối `backend:` trong config.yml chưa thay bằng khối DecapBridge sinh ra, hoặc người đó chưa được Invite trong DecapBridge. |
+| /admin báo "Chưa mở được" | Đọc dòng lỗi bên dưới, bấm Thử lại. Cần sửa gấp thì dùng godart.vn/admin-du-phong. |
+| Đăng nhập /admin báo sai — dù đúng mật khẩu | Khối `backend:` trong lib/decap.js hoặc địa chỉ AUTH trong admin/studio.js không khớp DecapBridge, hoặc người đó chưa được Invite trong DecapBridge. |
 | Publish rồi mà web không đổi | Xem tab Deploys trên Netlify: nếu build đỏ, đọc log — thường là token thiếu nội dung (xoá trắng một ô bắt buộc). Sửa lại ô đó và Publish lại. |
 | Web hiện bản cũ sau khi Publish | Chờ đủ 1–2 phút cho build xong; kiểm tra Deploys có bản mới "Published". |

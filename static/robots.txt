@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /admin-du-phong/
+Disallow: /xem-truoc
 
 Sitemap: https://godart.vn/sitemap.xml

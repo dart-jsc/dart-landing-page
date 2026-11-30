@@ -3,7 +3,7 @@
 <head>
 <!--
   GoDart — Landing page waitlist v4. Ý tưởng: logo là giao diện (tam giác = cú quẹt, vòng tròn = việc đúng).
-  FILE NÀY LÀ TEMPLATE (khung thiết kế). Chữ nằm ở content/site.json, sửa qua /admin (Decap CMS)
+  FILE NÀY LÀ TEMPLATE (khung thiết kế). Chữ nằm ở content/site.json, sửa qua /admin (GoDart Studio)
   hoặc sửa JSON rồi chạy: node build.js → dist/index.html. Netlify tự build theo netlify.toml.
   Form waitlist ghi vào Google Sheet qua hằng WAITLIST_ENDPOINT (cuối file).
 -->
@@ -18,14 +18,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GoDart">
 <meta property="og:locale" content="vi_VN">
-<meta property="og:image" content="https://godart.vn/og-image.png">
+<meta property="og:image" content="{{OG_IMAGE}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GoDart – App tìm việc kiểu quẹt cho người trẻ Việt Nam">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{seo.title}}">
 <meta name="twitter:description" content="{{seo.description}}">
-<meta name="twitter:image" content="https://godart.vn/og-image.png">
+<meta name="twitter:image" content="{{OG_IMAGE}}">
 <meta name="theme-color" content="#142C42">
 <meta name="color-scheme" content="only light">
 <script type="application/ld+json">{{JSONLD}}</script>
@@ -83,6 +83,10 @@
   @keyframes wave { from { transform: scale(1.1); opacity: .9; } to { transform: scale(1.85); opacity: 0; } }
   @keyframes bounce { 0% { transform: none; } 25% { transform: translateX(3px); } 60% { transform: translateX(-3px); } 100% { transform: translateX(-2px); } }
   @keyframes kick { 0%, 100% { transform: none; } 40% { transform: scale(1.06); } }
+
+  /* Thanh thông báo */
+  .notice { background: var(--pastel); color: var(--navy); padding: 9px 20px; text-align: center; font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .notice a { color: var(--navy); font-weight: 800; text-underline-offset: 3px; white-space: nowrap; }
 
   /* Header */
   .site-header { position: sticky; top: 0; z-index: 40; background: var(--navy); }
@@ -333,6 +337,7 @@
   .employer p { margin-top: 12px; max-width: 52ch; color: var(--navy); font-size: 18px; font-weight: 500; }
   .quotes { padding-top: var(--gap); } .quote-list { display: grid; gap: 24px; margin-top: 32px; }
   blockquote { font-size: clamp(22px, 2.6vw, 34px); font-weight: 700; line-height: 1.3; max-width: 30ch; color: var(--navy); }
+  blockquote cite { display: block; margin-top: 10px; font: 500 16px/1.4 inherit; font-family: inherit; color: var(--sub); }
 
   /* FAQ */
   .faq { padding-block: var(--gap); display: grid; grid-template-columns: .75fr 1.25fr; gap: 28px 72px; }
@@ -429,6 +434,7 @@
 <body>
 <a class="skip" href="#main">Tới nội dung chính</a>
 
+{{NOTICE}}
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="GoDart, trang chủ">
@@ -436,10 +442,10 @@
       <span><span class="go">Go</span><span class="dart">Dart</span></span>
     </a>
     <nav class="nav" aria-label="Điều hướng chính">
-      <a href="#how">Cách hoạt động</a>
-      <a href="#safety">An toàn</a>
-      <a href="#employer">Nhà tuyển dụng</a>
-      <a href="#faq">Hỏi đáp</a>
+      <!--s:how--><a href="#how">{{header.m_how}}</a><!--/s:how-->
+      <!--s:safety--><a href="#safety">{{header.m_safety}}</a><!--/s:safety-->
+      <!--s:employer--><a href="#employer">{{header.m_employer}}</a><!--/s:employer-->
+      <!--s:faq--><a href="#faq">{{header.m_faq}}</a><!--/s:faq-->
       <a class="btn" href="#waitlist">{{header.cta}}</a>
     </nav>
   </div>
@@ -453,7 +459,7 @@
       <p class="hero-sub">{{hero.sub}}</p>
       <div class="hero-cta">
         <a class="btn" href="#waitlist">{{hero.cta_chinh}}</a>
-        <a class="text" href="#how">{{hero.cta_phu}}</a>
+        <a class="text" href="{{NEXT}}">{{hero.cta_phu}}</a>
       </div>
       <p class="hero-note">{{hero.note}}</p>
     </div>
@@ -478,8 +484,8 @@
           <span class="stamp stamp--no" id="stamp-no" aria-hidden="true">Bỏ qua</span>
         </article>
         <div class="done" id="done" hidden>
-          <h3 id="done-title" tabindex="-1">Hết thẻ mẫu rồi</h3>
-          <p>Để lại liên hệ, mở nhóm dùng thử mới là mình nhắn bạn.</p>
+          <h3 id="done-title" tabindex="-1">{{hero.done_title}}</h3>
+          <p>{{hero.done_body}}</p>
           <a class="btn" href="#waitlist">{{header.cta}}</a>
           <button class="undo" type="button" id="restart">Quẹt lại từ đầu</button>
         </div>
@@ -492,21 +498,21 @@
       <div class="toast" id="toast"><span id="toast-msg" role="status">Quẹt phải để ứng tuyển, quẹt trái để bỏ qua.</span><button class="undo" type="button" id="undo" hidden>Hoàn tác</button></div>
     </div>
   </div>
-  <div class="strip"><h2 class="sr">Cam kết của GoDart</h2><ul class="wrap">
+<!--s:strip-->  <div class="strip"><h2 class="sr">Cam kết của GoDart</h2><ul class="wrap">
 {{STRIP}}
-  </ul></div></section>
+  </ul></div><!--/s:strip--></section>
 
-  <div class="ticker" id="ticker"><ul aria-label="Ngành nghề GoDart hướng tới">{{TICKER}}</ul><ul aria-hidden="true">{{TICKER}}</ul><ul aria-hidden="true">{{TICKER}}</ul></div>
+<!--s:ticker-->  <div class="ticker" id="ticker"><ul aria-label="Ngành nghề GoDart hướng tới">{{TICKER}}</ul><ul aria-hidden="true">{{TICKER}}</ul><ul aria-hidden="true">{{TICKER}}</ul></div><!--/s:ticker-->
 
-  <section class="pains wrap">
+<!--s:pains-->  <section class="pains wrap">
     <h2>{{pains.h2}}</h2>
     <ul>
 {{PAINS}}
     </ul>
     <p class="end">{{pains.ket}}</p>
-  </section>
+  </section><!--/s:pains-->
 
-  <section class="how wrap" id="how">
+<!--s:how-->  <section class="how wrap" id="how">
     <h2>{{how.h2}}</h2>
     <ol class="steps">
       <li class="step step--1"><div class="step-txt"><span class="n">1</span><h3>{{step1.title}}</h3><p>{{step1.body}}</p></div>
@@ -531,9 +537,9 @@
           <div class="row">Đổi ý? <span class="st">Rút đơn</span></div>
         </div></div></li>
     </ol>
-  </section>
+  </section><!--/s:how-->
 
-  <section class="safety" id="safety"><div class="wrap">
+<!--s:safety-->  <section class="safety" id="safety"><div class="wrap">
     <div class="safety-head"><h2>{{safety.h2}}</h2><p class="lead">{{safety.sub}}</p></div>
     <div class="gate" id="gate">
       <div class="tickets" role="group" aria-label="Chọn một tin để thử">
@@ -551,18 +557,16 @@
 {{SAFETY_ITEMS}}
     </ul>
     <p class="fine">{{safety.note}}</p>
-  </div></section>
+  </div></section><!--/s:safety-->
 
-  <section class="tracker wrap">
+<!--s:tracker-->  <section class="tracker wrap">
     <div><h2>{{tracker.h2}}</h2><p class="lead">{{tracker.sub}}</p></div>
     <ul class="panel" id="panel" aria-label="Ví dụ danh sách đơn, dữ liệu minh hoạ">
-      <li><div class="firm-txt"><b>Nhân viên Kế toán</b><small>Nông sản Thúng Mây Xanh</small></div><span class="st st--ask">Cần bạn</span><i class="bar" style="--p:2" aria-hidden="true"></i></li>
-      <li><div class="firm-txt"><b>Thực tập sinh Thiết kế</b><small>Đồ chơi Bảy Chong Chóng</small></div><span class="st st--iv">Phỏng vấn</span><i class="bar" style="--p:4" aria-hidden="true"></i></li>
-      <li><div class="firm-txt"><b>Chăm sóc khách hàng</b><small>Trà Gốc Mít</small></div><span class="st">Đã gửi</span><i class="bar" style="--p:3" aria-hidden="true"></i></li>
+{{TRACKER_ROWS}}
     </ul>
-  </section>
+  </section><!--/s:tracker-->
 
-  <section class="compare wrap">
+<!--s:compare-->  <section class="compare wrap">
     <h2>{{compare.h2}}</h2>
     <div class="lanes">
       <article class="lane"><svg viewBox="0 0 320 150" aria-hidden="true"><circle class="t" cx="270" cy="75" r="26"></circle><path class="p" d="M22 75 C60 10 92 10 96 60 S60 132 112 128 S150 20 186 40 S176 132 222 112"></path><polygon class="a" points="215,104 238,106 224,124"></polygon></svg>
@@ -578,21 +582,21 @@
 {{COMPARE_C}}
         </dl></article>
     </div>
-  </section>
+  </section><!--/s:compare-->
 
 {{QUOTES}}
 
-  <section class="employer" id="employer"><div class="wrap">
+<!--s:employer-->  <section class="employer" id="employer"><div class="wrap">
     <div><h2>{{employer.h2}}</h2><p>{{employer.body}}</p></div>
     <a class="btn btn--dark" href="#waitlist" id="to-recruiter">{{employer.cta}}</a>
-  </div></section>
+  </div></section><!--/s:employer-->
 
-  <section class="wrap faq" id="faq">
-    <h2>Câu hỏi thường gặp</h2>
+<!--s:faq-->  <section class="wrap faq" id="faq">
+    <h2>{{faq_h2}}</h2>
     <div>
 {{FAQ_ITEMS}}
     </div>
-  </section>
+  </section><!--/s:faq-->
 
   <section class="waitlist" id="waitlist"><svg class="sym" viewBox="0 0 96 96" aria-hidden="true"><circle class="ring" cx="52" cy="48" r="28"></circle><polygon class="tri" points="4,21 52,48 4,75"></polygon></svg><div class="wrap">
     <div>
@@ -616,14 +620,14 @@
         <label class="check"><input type="checkbox" id="consent" required aria-describedby="consent-err"><span>Tôi đồng ý để GoDart dùng thông tin này liên hệ về chương trình trải nghiệm sớm (bắt buộc).</span></label>
         <p class="err" id="consent-err" hidden></p>
         <label class="check"><input type="checkbox" id="marketing"><span>Gửi thêm cho tôi tin về việc làm và sản phẩm GoDart.</span></label>
-        <button class="btn" type="submit" id="submit">Giữ chỗ cho tôi</button>
+        <button class="btn" type="submit" id="submit">{{waitlist.button}}</button>
         <p class="err" id="form-err" role="alert" hidden></p>
         <p class="note">Xem <a href="/quyen-rieng-tu">GoDart dùng thông tin của bạn thế nào</a>. Bạn có thể yêu cầu xoá bất cứ lúc nào.</p>
       </form>
       <div class="success" id="success" hidden>
         <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true"><circle cx="52" cy="48" r="28" fill="none" stroke="#6FC0EF" stroke-width="12"></circle><polygon points="4,21 52,48 4,75" fill="#F26B2C"></polygon></svg>
-        <h3 id="success-title" tabindex="-1">Đã giữ chỗ cho bạn</h3>
-        <p>Mở nhóm dùng thử tiếp theo, GoDart sẽ nhắn bạn.</p>
+        <h3 id="success-title" tabindex="-1">{{waitlist.ok_title}}</h3>
+        <p>{{waitlist.ok_body}}</p>
         <button type="button" id="again">Đăng ký thêm liên hệ khác</button>
       </div>
       <noscript><p class="note">Form cần JavaScript. Bạn có thể gửi thư tới {{footer.email}} để giữ chỗ.</p></noscript>
@@ -641,7 +645,7 @@
       <p class="tag">{{footer.tagline}}</p>
     </div>
     <div class="foot-cols">
-      <nav aria-label="Chân trang"><p class="foot-title">GoDart</p><a href="#how">Cách hoạt động</a><a href="#safety">An toàn</a><a href="#employer">Nhà tuyển dụng</a></nav>
+      <nav aria-label="Chân trang"><p class="foot-title">GoDart</p><!--s:how--><a href="#how">{{header.m_how}}</a><!--/s:how--><!--s:safety--><a href="#safety">{{header.m_safety}}</a><!--/s:safety--><!--s:employer--><a href="#employer">{{header.m_employer}}</a><!--/s:employer--><!--s:faq--><a href="#faq">{{header.m_faq}}</a><!--/s:faq--></nav>
       <nav aria-label="Hỗ trợ"><p class="foot-title">Hỗ trợ</p><a href="mailto:{{footer.email}}">{{footer.email}}</a><a href="/quyen-rieng-tu">Quyền riêng tư</a></nav>
       {{SOCIAL}}
     </div>
@@ -659,7 +663,7 @@
 
   /* ===== Demo quẹt ===== */
   var jobs = {{JOBS_JSON}};
-  var card = $('card'), done = $('done'), undoBtn = $('undo'), toast = $('toast'), panel = $('panel');
+  var card = $('card'), done = $('done'), undoBtn = $('undo'), toast = $('toast'), panel = $('panel') || document.createElement('ul'), samples = panel.children.length;
   var ctrls = [$('b-no'), $('b-save'), $('b-go')];
   var at = 0, busy = false, drag = null, last = null;
 
@@ -714,7 +718,7 @@
     panel.insertBefore(li, panel.firstChild);
     return li;
   }
-  function count() { text('f-count', panel.children.length - 3); }
+  function count() { text('f-count', panel.children.length - samples); }
   function act(kind) {
     if (busy || at >= jobs.length) return;
     busy = true;
@@ -749,7 +753,7 @@
   });
   $('restart').addEventListener('click', function () {
     at = 0; last = null;
-    Array.prototype.slice.call(panel.children, 0, -3).forEach(function (n) { n.remove(); });
+    Array.prototype.slice.call(panel.children, 0, panel.children.length - samples).forEach(function (n) { n.remove(); });
     count(); hit('');
     render(); say('Quẹt phải để ứng tuyển, quẹt trái để bỏ qua.', '', false);
     $('b-go').focus({ preventScroll: true });
@@ -784,17 +788,17 @@
 
   /* ===== CTA nổi trên mobile: ẩn khi đang thấy hero hoặc form ===== */
   if ('IntersectionObserver' in window) {
-    var seen = { hero: true, form: false };
+    var seen = { hero: true, form: false }, sticky = $('sticky');
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) { seen[en.target.id === 'waitlist' ? 'form' : 'hero'] = en.isIntersecting; });
-      $('sticky').classList.toggle('show', !seen.hero && !seen.form);
+      sticky.classList.toggle('show', !seen.hero && !seen.form);
     });
     io.observe(document.querySelector('.hero')); io.observe($('waitlist'));
   }
-  $('to-recruiter').addEventListener('click', function () { if (!$('form').hidden) $('t-rec').checked = true; });
+  if ($('to-recruiter')) $('to-recruiter').addEventListener('click', function () { if (!$('form').hidden) $('t-rec').checked = true; });
 
   /* ===== Dải ngành nghề: chỉ chạy theo tay cuộn, không tự chạy ===== */
-  if (!reduce.matches) {
+  if (!reduce.matches && $('ticker')) {
     var ticker = $('ticker'), ticking = false;
     var moveTicker = function () {
       ticking = false;
@@ -808,7 +812,7 @@
 
   /* ===== Cổng xác minh ===== */
   var gateData = {{GATE_JSON}};
-  var gate = $('gate'), tickets = [].slice.call(gate.querySelectorAll('.ticket')), rows = [].slice.call($('checks').children);
+  var gate = $('gate'), tickets = gate ? [].slice.call(gate.querySelectorAll('.ticket')) : [], rows = gate ? [].slice.call($('checks').children) : [];
   function runGate(n) {
     var cs = gateData.cases[n], pass = cs.checks.every(Boolean);
     tickets.forEach(function (b, i) { b.setAttribute('aria-pressed', i === n ? 'true' : 'false'); });
@@ -867,7 +871,7 @@
   function setSending(on) {
     sending = on;
     submit.setAttribute('aria-busy', on ? 'true' : 'false');
-    submit.textContent = on ? 'Đang gửi…' : 'Giữ chỗ cho tôi';
+    submit.textContent = on ? 'Đang gửi…' : {{SEND_LABEL}};
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -904,6 +908,10 @@
       text('count-num', j.count.toLocaleString('vi-VN')); $('count').hidden = false;
     }).catch(function () { /* mạng lỗi: giữ ẩn */ });
   }
+
+  /* ===== Thanh thông báo: tự ẩn sau ngày đã hẹn (giờ Việt Nam) ===== */
+  var notice = $('notice'), until = notice && notice.getAttribute('data-den');
+  if (until && Date.now() > Date.parse(until + 'T23:59:59+07:00')) notice.hidden = true;
 
   render();
 })();

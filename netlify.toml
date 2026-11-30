@@ -10,3 +10,21 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Trang quản trị: chỉ chạy mã của chính godart.vn, không cho trang khác nhúng
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://auth.decapbridge.com https://gateway.decapbridge.com https://script.google.com https://script.googleusercontent.com; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+
+# Khung xem trước chạy trong hộp cát, không đọc được dữ liệu đăng nhập
+[[headers]]
+  for = "/xem-truoc*"
+  [headers.values]
+    Content-Security-Policy = "sandbox allow-scripts; frame-ancestors 'self'; form-action 'none'"
+
+[[headers]]
+  for = "/version.json"
+  [headers.values]
+    Cache-Control = "no-store"

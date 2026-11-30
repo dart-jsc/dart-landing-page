@@ -1,10 +1,15 @@
 {
   "seo": {
     "title": "GoDart – App tìm việc kiểu quẹt cho người trẻ Việt Nam",
-    "description": "Quẹt phải, GoDart ứng tuyển giúp bạn, chỉ vào tin đã xác minh. Lương rõ trước khi quẹt, mọi đơn ở một chỗ. Đăng ký trải nghiệm sớm."
+    "description": "Quẹt phải, GoDart ứng tuyển giúp bạn, chỉ vào tin đã xác minh. Lương rõ trước khi quẹt, mọi đơn ở một chỗ. Đăng ký trải nghiệm sớm.",
+    "og_image": "/og-image.png"
   },
   "header": {
-    "cta": "Đăng ký sớm"
+    "cta": "Đăng ký sớm",
+    "m_how": "Cách hoạt động",
+    "m_safety": "An toàn",
+    "m_employer": "Nhà tuyển dụng",
+    "m_faq": "Hỏi đáp"
   },
   "hero": {
     "badge": "Sắp mở nhóm dùng thử đầu tiên",
@@ -15,7 +20,9 @@
     "cta_chinh": "Đăng ký trải nghiệm sớm",
     "cta_phu": "Xem cách hoạt động",
     "note": "Đăng ký miễn phí · Mất chưa tới 1 phút",
-    "demo_note": "Quẹt thử, dữ liệu minh hoạ"
+    "demo_note": "Quẹt thử, dữ liệu minh hoạ",
+    "done_title": "Hết thẻ mẫu rồi",
+    "done_body": "Để lại liên hệ, mở nhóm dùng thử mới là mình nhắn bạn."
   },
   "jobs": [
     {
@@ -24,10 +31,13 @@
       "mode": "ở nhà thứ Sáu",
       "title": "Nhân viên Marketing",
       "salary": "12 – 16 triệu ₫",
-      "match": "86%",
-      "reason": "Bạn có 5/6 kỹ năng họ cần, Nghỉ thứ Bảy và Chủ nhật",
+      "match": 86,
       "verified": true,
-      "diem": 4
+      "diem": 4,
+      "reasons": [
+        "Bạn có 5/6 kỹ năng họ cần",
+        "Nghỉ thứ Bảy và Chủ nhật"
+      ]
     },
     {
       "company": "Nội thất Nhà Cau",
@@ -35,10 +45,13 @@
       "mode": "văn phòng",
       "title": "Nhân viên Kinh doanh",
       "salary": "10 – 14 triệu ₫",
-      "match": "82%",
-      "reason": "Nhận người mới ra trường, Cách nhà bạn 4 km",
+      "match": 82,
       "verified": true,
-      "diem": 4
+      "diem": 4,
+      "reasons": [
+        "Nhận người mới ra trường",
+        "Cách nhà bạn 4 km"
+      ]
     },
     {
       "company": "Không ghi tên công ty",
@@ -46,10 +59,13 @@
       "mode": "chỉ nhắn qua Zalo",
       "title": "CTV nhập liệu tại nhà",
       "salary": "25 – 40 triệu ₫",
-      "match": "",
-      "reason": "Bắt đóng 500.000 ₫ giữ chỗ, Lương cao bất thường",
+      "match": 80,
       "verified": false,
-      "diem": 1
+      "diem": 1,
+      "reasons": [
+        "Bắt đóng 500.000 ₫ giữ chỗ",
+        "Lương cao bất thường"
+      ]
     },
     {
       "company": "Studio Măng Non",
@@ -57,10 +73,13 @@
       "mode": "2 buổi ở nhà",
       "title": "UI/UX Designer",
       "salary": "10 – 13 triệu ₫",
-      "match": "78%",
-      "reason": "Họ dùng Figma giống bạn, Có người kèm 2 tháng đầu",
+      "match": 78,
       "verified": true,
-      "diem": 4
+      "diem": 4,
+      "reasons": [
+        "Họ dùng Figma giống bạn",
+        "Có người kèm 2 tháng đầu"
+      ]
     }
   ],
   "strip": [
@@ -153,7 +172,24 @@
   },
   "tracker": {
     "h2": "Đơn đi tới đâu, bạn biết tới đó.",
-    "sub": "Đơn nào đang chờ, đơn nào cần bạn trả lời, chỗ nào hẹn phỏng vấn, mở ra là thấy. Đơn bạn vừa quẹt ở đầu trang cũng nằm trong này."
+    "sub": "Đơn nào đang chờ, đơn nào cần bạn trả lời, chỗ nào hẹn phỏng vấn, mở ra là thấy. Đơn bạn vừa quẹt ở đầu trang cũng nằm trong này.",
+    "rows": [
+      {
+        "title": "Nhân viên Kế toán",
+        "company": "Nông sản Thúng Mây Xanh",
+        "status": "Cần bạn"
+      },
+      {
+        "title": "Thực tập sinh Thiết kế",
+        "company": "Đồ chơi Bảy Chong Chóng",
+        "status": "Phỏng vấn"
+      },
+      {
+        "title": "Chăm sóc khách hàng",
+        "company": "Trà Gốc Mít",
+        "status": "Đã gửi"
+      }
+    ]
   },
   "compare": {
     "h2": "Cùng đi tìm việc, khác đường bay.",
@@ -200,7 +236,10 @@
     "h2": "Người dùng thử nói gì",
     "note": "",
     "items": [
-      "Thay bằng trích dẫn thật đã xin phép trước khi bật mục này."
+      {
+        "text": "Thay bằng lời thật đã xin phép trước khi bật mục này.",
+        "name": ""
+      }
     ]
   },
   "faq": [
@@ -230,7 +269,10 @@
     "h2_line2": "GoDart mở cửa.",
     "sub": "Để lại một cách liên hệ. GoDart nhắn bạn khi nhóm dùng thử tiếp theo mở.",
     "counter_sau": "người đã giữ chỗ",
-    "counter_toi_thieu": 50
+    "counter_toi_thieu": 50,
+    "button": "Giữ chỗ cho tôi",
+    "ok_title": "Đã giữ chỗ cho bạn",
+    "ok_body": "Mở nhóm dùng thử tiếp theo, GoDart sẽ nhắn bạn."
   },
   "footer": {
     "tagline": "Quẹt đúng hướng, chạm đúng việc.",
@@ -249,5 +291,46 @@
     "Công nghệ",
     "Vận hành",
     "Chăm sóc khách hàng"
-  ]
+  ],
+  "faq_h2": "Câu hỏi thường gặp",
+  "thong_bao": {
+    "hien_thi": false,
+    "text": "",
+    "link_text": "",
+    "link": "",
+    "den_ngay": ""
+  },
+  "hien": {
+    "strip": true,
+    "ticker": true,
+    "pains": true,
+    "how": true,
+    "safety": true,
+    "tracker": true,
+    "compare": true,
+    "employer": true,
+    "faq": true
+  },
+  "privacy": {
+    "h1": "Thông báo quyền riêng tư cho danh sách chờ",
+    "intro": "Trang này chỉ nói về dữ liệu bạn gửi qua form danh sách chờ trên godart.vn. Ứng dụng GoDart khi ra mắt sẽ có chính sách đầy đủ riêng.",
+    "sections": [
+      {
+        "h2": "GoDart thu thập gì",
+        "body": "- Email hoặc số điện thoại bạn nhập.\n- Bạn là ứng viên hay nhà tuyển dụng.\n- Lựa chọn đồng ý của bạn và thời điểm gửi.\n- Địa chỉ trang bạn đăng ký, có thể gồm mã nguồn giới thiệu trong đường link."
+      },
+      {
+        "h2": "Dùng để làm gì",
+        "body": "- Liên hệ bạn về chương trình trải nghiệm sớm.\n- Gửi tin về việc làm và sản phẩm, chỉ khi bạn tick chọn mục này."
+      },
+      {
+        "h2": "Lưu ở đâu",
+        "body": "Dữ liệu được lưu bằng dịch vụ Google Sheets và do đội ngũ GoDart quản lý. Trang web được vận hành trên Netlify và tải phông chữ từ Google Fonts; các dịch vụ này nhận thông tin kết nối kỹ thuật như địa chỉ IP khi bạn mở trang.\nTrang này không đặt cookie quảng cáo hay công cụ theo dõi."
+      },
+      {
+        "h2": "Quyền của bạn",
+        "body": "Bạn có thể xem, sửa, rút lại đồng ý hoặc yêu cầu xoá thông tin bằng cách gửi thư tới hello@godart.vn."
+      }
+    ]
+  }
 }

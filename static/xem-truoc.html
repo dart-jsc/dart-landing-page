@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Xem trước GoDart</title>
+</head>
+<body>
+<script>
+// Khung xem trước của GoDart Studio. Chạy trong hộp cát (không đọc được dữ liệu đăng nhập),
+// chỉ nhận trang từ đúng cửa sổ đang chứa nó.
+addEventListener('message', function (e) {
+  if (parent === window || e.source !== parent || !e.data || e.data.gd !== 'html') return;
+  document.open(); document.write(e.data.html); document.close();
+});
+if (parent !== window) parent.postMessage({ gd: 'blank' }, '*');
+</script>
+</body>
+</html>
